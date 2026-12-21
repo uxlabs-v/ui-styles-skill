@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI styles gallery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=Space+Mono:wght@400;700&family=Archivo+Black&family=Space+Grotesk:wght@400;600&family=Caveat:wght@700&family=Karla:wght@400;600&family=Playfair+Display:ital,wght@1,600&family=Inter:wght@400;600&family=Syne:wght@800&family=Rubik:wght@400;600&family=Press+Start+2P&family=VT323&family=Orbitron:wght@700;900&family=Inter:wght@400;600&family=Plus+Jakarta+Sans:wght@400;600;800&family=Manrope:wght@400;600;800&family=Inter:wght@400;600;800&family=Playfair+Display:wght@700;900&family=Source+Serif+4:wght@400;600&family=Inter:wght@400;700;900&family=DM+Sans:wght@400;500;700&family=Abril+Fatface&family=Work+Sans:wght@400;700&family=Cormorant+Garamond:wght@500;700&family=Montserrat:wght@400;500&family=Architects+Daughter&family=Patrick+Hand&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Quicksand:wght@400;600&family=Fraunces:opsz,wght@9..144,600&family=Nunito+Sans:wght@400;700&family=IM+Fell+English&family=EB+Garamond:wght@400;600&family=Rajdhani:wght@600;700&family=Share+Tech+Mono&family=Shippori+Mincho:wght@500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #111; color: #eee; }
+header { padding: 32px 32px 8px; }
+header h1 { margin: 0 0 4px; font-size: 22px; }
+header p { margin: 0; color: #aaa; font-size: 14px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; padding: 24px 32px 48px; }
+figure { margin: 0; }
+figcaption { font-size: 13px; color: #bbb; padding: 8px 2px 0; }
+.ui { padding: 28px 24px; min-height: 400px; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; gap: 14px; }
+.ui h1 { margin: 0; font-size: 2rem; line-height: 1.1; }
+.ui p { margin: 0; }
+.ui .card { padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+.ui .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.ui .tag { align-self: flex-start; }
+
+.s-claymorphism {
+  --bg: #F1EBFF;
+  --surface: #FFFFFF;
+  --text: #2B2440;
+  --muted: #5F5675;
+  --accent: #5B3FD9;
+  --on-accent: #FFFFFF;
+  --accent-2: #FF9EC7;
+  --border: transparent;
+  --radius: 32px;
+  --font-head: 'Nunito', system-ui, sans-serif;
+  --font-body: 'Nunito', system-ui, sans-serif;
+}
+.s-claymorphism { background: var(--bg); color: var(--text); font-family: var(--font-body); }
+.s-claymorphism h1 { font-family: var(--font-head); color: var(--text); font-weight: 900; letter-spacing: -0.02em; }
+.s-claymorphism .card { background: var(--surface); border-radius: var(--radius); box-shadow: 14px 18px 36px rgba(91,63,217,.22), inset -8px -8px 16px rgba(91,63,217,.10), inset 8px 8px 16px rgba(255,255,255,.9); }
+.s-claymorphism .btn { font-family: inherit; cursor: pointer; background: var(--accent); color: var(--on-accent); border: 0; border-radius: 999px; padding: 14px 26px; font-weight: 900; box-shadow: 0 10px 20px rgba(91,63,217,.35), inset 0 -4px 0 rgba(0,0,0,.18), inset 0 3px 0 rgba(255,255,255,.35); }
+.s-claymorphism .btn2 { font-family: inherit; cursor: pointer; background: var(--surface); color: var(--text); border: 0; border-radius: 999px; padding: 14px 26px; font-weight: 700; box-shadow: 0 8px 16px rgba(43,36,64,.12), inset 0 -3px 0 rgba(0,0,0,.06); }
+.s-claymorphism .input { font-family: inherit; color: var(--text); width: 100%; background: #F7F3FF; border: 0; border-radius: 20px; padding: 14px 18px; box-shadow: inset 4px 4px 8px rgba(91,63,217,.12), inset -4px -4px 8px #fff; }
+.s-claymorphism .tag { background: var(--accent-2); color: var(--text); border-radius: 999px; padding: 4px 12px; font-weight: 700; }
+.s-claymorphism .muted { color: var(--muted); }
+.s-claymorphism .input::placeholder { color: var(--muted); opacity: 1; }
+.s-claymorphism :focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; }
+.s-cybercore {
+  --bg: #07090A;
+  --surface: #0E1412;
+  --text: #DFFFE0;
+  --muted: #8FBF92;
+  --accent: #39FF14;
+  --on-accent: #041004;
+  --accent-2: #00E5FF;
+  --border: #39FF14;
+  --radius: 0px;
+  --font-head: 'Space Mono', system-ui, sans-serif;
+  --font-body: 'Space Mono', system-ui, sans-serif;
+}
+.s-cybercore { background: var(--bg); color: var(--text); font-family: var(--font-body); background-image: linear-gradient(rgba(57,255,20,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(57,255,20,.06) 1px, transparent 1px); background-size: 24px 24px; }
+.s-cybercore h1 { font-family: var(--font-head); color: var(--text); text-transform: uppercase; text-shadow: 2px 0 var(--accent-2), -2px 0 #FF2BD6; }
+.s-cybercore .card { background: var(--surface); border: 1px solid var(--border); box-shadow: 0 0 0 1px rgba(57,255,20,.25), 0 0 18px rgba(57,255,20,.25); }
+.s-cybercore .btn { font-family: inherit; cursor: pointer; background: var(--accent); color: var(--on-accent); border: 0; padding: 12px 20px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+.s-cybercore .btn2 { font-family: inherit; cursor: pointer; background: transparent; color: var(--accent-2); border: 1px dashed var(--accent-2); padding: 12px 20px; text-transform: uppercase; letter-spacing: .08em; }
+.s-cybercore .input { font-family: inherit; color: var(--text); width: 100%; background: #000; color: var(--text); border: 1px solid var(--muted); padding: 12px; font-family: var(--font-body); }
+.s-cybercore .tag { color: var(--accent-2); border: 1px solid var(--accent-2); padding: 2px 8px; text-transform: uppercase; font-size: 12px; }
+.s-cybercore .muted { color: var(--muted); }
+.s-cybercore .input::placeholder { color: var(--muted); opacity: 1; }
+.s-cybercore :focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; }
+.s-neo-brutalism {
+  --bg: #FFF4E0;
+  --surface: #FFFFFF;
+  --text: #111111;
+  --muted: #3D3D3D;
+  --accent: #FFB800;
+  --on-accent: #111111;
+  --accent-2: #7DF9C6;
+  --border: #111111;
+  --radius: 10px;
+  --font-head: 'Archivo Black', system-ui, sans-serif;
+  --font-body: 'Space Grotesk', system-ui, sans-serif;
+}
+.s-neo-brutalism { background: var(--bg); color: var(--text); font-family: var(--font-body); }
+.s-neo-brutalism h1 { font-family: var(--font-head); color: var(--text); }
+.s-neo-brutalism .card { background: var(--surface); border: 3px solid var(--border); border-radius: var(--radius); box-shadow: 6px 6px 0 var(--border); }
+.s-neo-brutalism .btn { font-family: inherit; cursor: pointer; background: var(--accent); color: var(--on-accent); border: 3px solid var(--border); border-radius: var(--radius); padding: 12px 22px; font-weight: 700; box-shadow: 4px 4px 0 var(--border); }
+.s-neo-brutalism .btn2 { font-family: inherit; cursor: pointer; background: var(--surface); color: var(--text); border: 3px solid var(--border); border-radius: var(--radius); padding: 12px 22px; font-weight: 700; box-shadow: 4px 4px 0 var(--border); }
+.s-neo-brutalism .input { font-family: inherit; color: var(--text); width: 100%; background: #fff; border: 3px solid var(--border); border-radius: var(--radius); padding: 12px; }
+.s-neo-brutalism .tag { background: var(--accent-2); border: 2px solid var(--border); border-radius: 999px; padding: 2px 10px; font-weight: 600; }
+.s-neo-brutalism .muted { color: var(--muted); }
+.s-neo-brutalism .input::placeholder { color: var(--muted); opacity: 1; }
+.s-neo-brutalism :focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; }
+.s-scrapbook {
+  --bg: #F3EADB;
+  --surface: #FFFDF7;
+  --text: #33271F;
+  --muted: #6B5A4C;
+  --accent: #C2412D;
+  --on-accent: #FFFFFF;
+  --accent-2: #F7D774;
+  --border: #E2D6C2;
+  --radius: 2px;
+  --font-head: 'Caveat', system-ui, sans-serif;
+  --font-body: 'Karla', system-ui, sans-serif;
+}
+.s-scrapbook { background: var(--bg); color: var(--text); font-family: var(--font-body); }
+.s-scrapbook h1 { font-family: var(--font-head); color: var(--text); font-size: 3.2rem; line-height: 1; }
+.s-scrapbook .card { background: var(--surface); border-radius: var(--radius); box-shadow: 2px 6px 14px rgba(51,39,31,.18); transform: rotate(-1.2deg); position: relative; background-image: repeating-linear-gradient(transparent 0 27px, #EDE3D2 27px 28px); }
+.s-scrapbook .btn { font-family: inherit; cursor: pointer; background: var(--accent); color: var(--on-accent); border: 0; border-radius: 4px; padding: 12px 20px; font-weight: 600; transform: rotate(1deg); box-shadow: 2px 3px 0 rgba(0,0,0,.2); }
+.s-scrapbook .btn2 { font-family: inherit; cursor: pointer; background: transparent; color: var(--text); border: 2px dashed var(--muted); border-radius: 4px; padding: 12px 20px; }
+.s-scrapbook .input { font-family: inherit; color: var(--text); width: 100%; background: transparent; border: 0; border-bottom: 2px solid var(--muted); padding: 10px 4px; font-family: var(--font-body); }
+.s-scrapbook .tag { background: var(--accent-2); padding: 2px 10px; transform: rotate(-3deg); display: inline-block; font-weight: 600; }
+.s-scrapbook .card::after { content: ''; position: absolute; top: -12px; left: 40%; width: 90px; height: 24px; background: rgba(247,215,116,.75); transform: rotate(3deg); }
+.s-scrapbook .muted { color: var(--muted); }
+.s-scrapbook .input::placeholder { color: var(--muted); opacity: 1; }
+.s-scrapbook :focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; }
+.s-surrealism {
+  --bg: #F6E7DA;
+  --surface: #FFF8F1;
+  --text: #271B38;
+  --muted: #5E5070;
+  --accent: #B6452C;
+  --on-accent: #FFFFFF;
+  --accent-2: #8FB8DE;
+  --border: #E7CDB8;
+  --radius: 200px 200px 24px 24px;
+  --font-head: 'Playfair Display', serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+.s-surrealism { background: var(--bg); color: var(--text); font-family: var(--font-body); background: linear-gradient(180deg, #F9D8C4 0%, #F6E7DA 45%, #DDE9F3 100%); }
+.s-surrealism h1 { font-family: var(--font-head); color: var(--text); font-style: italic; }
+.s-surrealism .card { background: var(--surface); border-radius: var(--radius); box-shadow: 0 30px 60px rgba(39,27,56,.15); border: 1px solid var(--border); }
+.s-surrealism .btn { font-family: inherit; cursor: pointer; background: var(--accent); color: var(--on-accent); border: 0; border-radius: 999px; padding: 12px 24px; font-weight: 600; }
+.s-surrealism .btn2 { font-family: inherit; cursor: pointer; background: transparent; color: var(--text); border: 1px solid var(--text); border-radius: 999px; padding: 12px 24px; }
+.s-surrealism .input { font-family: inherit; color: var(--text); width: 100%; background: rgba(255,255,255,.7); border: 1px solid var(--border); border-radius: 999px; padding: 12px 18px; }
+.s-surrealism .tag { background: var(--accent-2); color: var(--text); border-radius: 999px; padding: 2px 12px; }
+.s-surrealism .muted { color: var(--muted); }
+.s-surrealism .input::placeholder { color: var(--muted); opacity: 1; }
+.s-surrealism :focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; }
+.s-y2k {
+  --bg: #EEF3FF;
+  --surface: #FFFFFF;
+  --text: #1B1340;
+  --muted: #4E4775;
+  --accent: #C2189B;
+  --on-accent: #FFFFFF;
+  --accent-2: #7FE7FF;
+  --border: #C9C3FF;
+  --radius: 26px;
+  --font-head: 'Syne', system-ui, sans-serif;
+  --font-body: 'Rubik', system-ui, sans-serif;
+}
+.s-y2k { background: var(--bg); color: var(--text); font-family: var(--font-body); background: radial-gradient(circle at 20% 10%, #FFD6F5 0, transparent 35%), radial-gradient(circle at 85% 30%, #CFF6FF 0, transparent 40%), var(--bg); }
+.s-y2k h1 { font-family: var(--font-head); color: var(--text); letter-spacing: -0.02em; }
+.s-y2k .card { background: linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(135deg, #FF7AD9, #7FE7FF, #C9C3FF, #FFE27A) border-box; border: 3px solid transparent; border-radius: var(--radius); box-shadow: 0 12px 30px rgba(27,19,64,.12); }
+.s-y2k .btn { font-family: inherit; cursor: pointer; background: linear-gradient(180deg, #C2189B 0%, #8E0F73 100%); color: var(--on-accent); border: 0; border-radius: 999px; padding: 12px 24px; font-weight: 600; box-shadow: inset 0 2px 0 rgba(255,255,255,.6), 0 6px 14px rgba(194,24,155,.35); }
+.s-y2k .btn2 { font-family: inherit; cursor: pointer; background: linear-gradient(180deg, #ffffff, #dfe6f5); color: var(--text); border: 1px solid #b9c2dc; border-radius: 999px; padding: 12px 24px; box-shadow: inset 0 2px 0 #fff; }
+.s-y2k .input { font-family: inherit; color: var(--text); width: 100%; background: #fff; border: 2px solid var(--border); border-radius: 999px; padding: 12px 18px; }
+.s-y2k .tag { background: var(--accent-2); color: var(--text); border-radius: 999px; padding: 2px 12px; font-weight: 600; }
+.s-y2k .muted { color: var(--muted); }
+.s-y2k .input::placeholder { color: var(--muted); opacity: 1; }
+.s-y2k :focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; }
+.s-pixel-art {
+  --bg: #1C1A2E;
+  --surface: #2A2745;
+  --text: #F4F4F4;
+  --muted: #B8B5D6;
+  --accent: #FFCD38;
+  --on-accent: #1C1A2E;
+  --accent-2: #3EC1D3;
+  --border: #000000;
+  --radius: 0px;
+  --font-head: 'Press Start 2P', system-ui, sans-serif;
+  --font-body: 'VT323', system-ui, sans-serif;
+}
+.s-pixel-art { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 20px; }
+.s-pixel-art h1 { font-family: var(--font-head); color: var(--text); font-size: 1.6rem; line-height: 1.4; }
+.s-pixel-art .card { background: var(--surface); box-shadow: 4px 0 0 #000, -4px 0 0 #000, 0 4px 0 #000, 0 -4px 0 #000, 8px 8px 0 rgba(0,0,0,.5); margin: 4px; }
+.s-pixel-art .btn { font-family: inherit; cursor: pointer; background: var(--accent); color: var(--on-accent); border: 0; padding: 12px 18px; font-family: var(--font-head); font-size: 12px; box-shadow: 4px 0 0 #000, -4px 0 0 #000, 0 4px 0 #000, 0 -4px 0 #000, inset -4px -4px 0 #C99A00; }
+.s-pixel-art .btn2 { font-family: inherit; cursor: pointer; background: var(--surface); color: var(--text); border: 0; padding: 12px 18px; font-family: var(--font-head); font-size: 12px; box-shadow: 4px 0 0 #000, -4px 0 0 #000, 0 4px 0 #000, 0 -4px 0 #000; }
+.s-pixel-art .input { font-family: inherit; color: var(--text); width: 100%; background: #000; color: var(--text); border: 0; padding: 10px; font-family: var(--font-body); font-size: 20px; box-shadow: 0 0 0 4px var(--muted); }
+.s-pixel-art .tag { background: var(--accent-2); color: #000; padding: 2px 8px; font-family: var(--font-head); font-size: 10px; }
+.s-pixel-art .muted { color: var(--muted); }
+.s-pixel-art .input::placeholder { color: var(--muted); opacity: 1; }
+.s-pixel-art :focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; }
+.s-synthwave {
+  --bg: #1A0B2E;
+  --surface: #261343;
+  --text: #F8E9FF;
+  --muted: #C9A7E8;
+  --accent: #FF2E97;
+  --on-accent: #1A0B2E;
+  --accent-2: #2DE2E6;
+  --border: #FF2E97;
+  --radius: 6px;
+  --font-head: 'Orbitron', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+.s-synthwave { background: var(--bg); color: var(--text); font-family: var(--font-body); background: linear-gradient(180deg, #1A0B2E 0%, #2C1056 60%, #FF6F61 100%); }
+.s-synthwave h1 { font-family: var(--font-head); color: var(--text); text-transform: uppercase; background: linear-gradient(180deg, #FFFFFF 0%, #FF9AD5 50%, #FF2E97 100%); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
+.s-synthwave .card { background: rgba(38,19,67,.9); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 0 24px rgba(255,46,151,.35), inset 0 0 12px rgba(45,226,230,.12); }
+.s-synthwave .btn { font-family: inherit; cursor: pointer; background: var(--accent); color: var(--on-accent); border: 0; border-radius: var(--radius); padding: 12px 22px; font-weight: 700; box-shadow: 0 0 18px rgba(255,46,151,.7); text-transform: uppercase; letter-spacing: .1em; }
+.s-synthwave .btn2 { font-family: inherit; cursor: pointer; background: transparent; color: var(--accent-2); border: 1px solid var(--accent-2); border-radius: var(--radius); padding: 12px 22px; box-shadow: 0 0 12px rgba(45,226,230,.5); text-transform: uppercase; letter-spacing: .1em; }
+.s-synthwave .input { font-family: inherit; color: var(--text); width: 100%; background: #12071F; color: var(--text); border: 1px solid var(--muted); border-radius: var(--radius); padding: 12px; }
+.s-synthwave .tag { color: var(--accent-2); border: 1px solid var(--accent-2); border-radius: 4px; padding: 2px 8px; text-transform: uppercase; font-size: 12px; }
+.s-synthwave .muted { color: var(--muted); }
+.s-synthwave .input::placeholder { color: var(--muted); opacity: 1; }
+.s-synthwave :focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; }
+.s-glassmorphism {
+  --bg: #2B1E5C;
+  --surface: rgba(255,255,255,0.16);
+  --text: #FFFFFF;
+  --muted: #E4DEFF;
+  --accent: #FFFFFF;
+  --on-accent: #2B1E5C;
+  --accent-2: #7EF2D8;
+  --border: rgba(255,255,255,0.38);
+  --radius: 22px;
+  --font-head: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+.s-glassmorphism { background: var(--bg); color: var(--text); font-family: var(--font-body); background: radial-gradient(circle at 15% 20%, #FF6FB5 0, transparent 40%), radial-gradient(circle at 85% 25%, #4F8BFF 0, transparent 45%), radial-gradient(circle at 50% 100%, #7EF2D8 0, transparent 50%), #2B1E5C; }
+.s-glassmorphism h1 { font-family: var(--font-head); color: var(--text); font-weight: 800; }
+.s-glassmorphism .card { background: var(--surface); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 20px 40px rgba(0,0,0,.25); }
+.s-glassmorphism .btn { font-family: inherit; cursor: pointer; background: var(--accent); color: var(--on-accent); border: 0; border-radius: 14px; padding: 12px 22px; font-weight: 800; }
+.s-glassmorphism .btn2 { font-family: inherit; cursor: pointer; background: rgba(255,255,255,.12); color: var(--text); border: 1px solid var(--border); border-radius: 14px; padding: 12px 22px; backdrop-filter: blur(10px); }
+.s-glassmorphism .input { font-family: inherit; color: var(--text); width: 100%; background: rgba(0,0,0,.25); color: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 12px 16px; }
+.s-glassmorphism .tag { background: rgba(126,242,216,.2); color: #fff; border: 1px solid rgba(126,242,216,.6); border-radius: 999px; padding: 2px 10px; }
+.s-glassmorphism .muted { color: var(--muted); }
+.s-glassmorphism .input::placeholder { color: var(--muted); opacity: 1; }
+.s-glassmorphism :focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; }
+.s-neumorphism {
+  --bg: #E4E8EE;
+  --surface: #E4E8EE;
+  --text: #27303F;
+  --muted: #4F5A6B;
+  --accent: #3D5AFE;
+  --on-accent: #FFFFFF;
+  --accent-2: #00B894;
+  --border: #C9CFD9;
+  --radius: 22px;
+  --font-head: 'Manrope', system-ui, sans-serif;
+  --font-body: 'Manrope', system-ui, sans-serif;
+}
+.s-neumorphism { background: var(--bg); color: var(--text); font-family: var(--font-body); }
+.s-neumorphism h1 { font-family: var(--font-head); color: var(--text); font-weight: 800; }
+.s-neumorphism .card { background: var(--surface); border-radius: var(--radius); box-shadow: 10px 10px 20px #BEC4CE, -10px -10px 20px #FFFFFF; border: 1px solid rgba(255,255,255,.4); }
+.s-neumorphism .btn { font-family: inherit; cursor: pointer; background: var(--accent); color: var(--on-accent); border: 0; border-radius: 16px; padding: 12px 24px; font-weight: 800; box-shadow: 6px 6px 12px #BEC4CE, -6px -6px 12px #FFFFFF; }
+.s-neumorphism .btn2 { font-family: inherit; cursor: pointer; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 16px; padding: 12px 24px; font-weight: 600; box-shadow: 6px 6px 12px #BEC4CE, -6px -6px 12px #FFFFFF; }
+.s-neumorphism .input { font-family: inherit; color: var(--text); width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px 16px; box-shadow: inset 5px 5px 10px #BEC4CE, inset -5px -5px 10px #FFFFFF; }
+.s-neumorphism .tag { background: var(--surface); color: var(--text); border-radius: 999px; padding: 4px 12px; box-shadow: inset 3px 3px 6px #BEC4CE, inset -3px -3px 6px #FFFFFF; }
+.s-neumorphism .muted { color: var(--muted); }
+.s-neumorphism .input::placeholder { color: var(--muted); opacity: 1; }
+.s-neumorphism :focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; }
+.s-bento-grid {
+  --bg: #F4F4F6;
+  --surface: #FFFFFF;
+  --text: #1C1C1E;
+  --muted: #5C5C63;
+  --accent: #2457E6;
+  --on-accent: #FFFFFF;
+  --accent-2: #FFD84D;
+  --border: #E5E5EA;
+  --radius: 28px;
+  --font-head: 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+.s-bento-grid { background: var(--bg); color: var(--text); font-family: var(--font-body); }
+.s-bento-grid h1 { font-family: var(--font-head); color: var(--text); font-weight: 800; letter-spacing: -0.03em; }
+.s-bento-grid .card { background: var(--surface); border-radius: var(--radius); box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.06); }
+.s-bento-grid .btn { font-family: inherit; cursor: pointer; background: var(--accent); color: var(--on-accent); border: 0; border-radius: 999px; padding: 12px 22px; font-weight: 600; }
+.s-bento-grid .btn2 { font-family: inherit; cursor: pointer; background: #EDEDF0; color: var(--text); border: 0; border-radius: 999px; padding: 12px 22px; font-weight: 600; }
+.s-bento-grid .input { font-family: inherit; color: var(--text); width: 100%; background: #F4F4F6; border: 1px solid var(--border); border-radius: 14px; padding: 12px 16px; }
+.s-bento-grid .tag { background: var(--accent-2); color: var(--text); border-radius: 999px; padding: 2px 10px; font-weight: 600; }
+.s-bento-grid .muted { color: var(--muted); }
+.s-bento-grid .input::placeholder { color: var(--muted); opacity: 1; }
+.s-bento-grid :focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; }
+.s-editorial {
+  --bg: #FBF8F3;
+  --surface: #FBF8F3;
+  --text: #141414;
+  --muted: #555048;
+  --accent: #A8231A;
+  --on-accent: #FFFFFF;
+  --accent-2: #E9E1D3;
+  --border: #141414;
+  --radius: 0px;
+  --font-head: 'Playfair Display', serif;
+  --font-body: 'Source Serif 4', Georgia, serif;
+}
+.s-editorial { background: var(--bg); color: var(--text); font-family: var(--font-body); }
+.s-editorial h1 { font-family: var(--font-head); color: var(--text); font-weight: 900; font-size: 2.8rem; line-height: 1.02; letter-spacing: -0.02em; }
+.s-editorial .card { background: var(--surface); border-top: 3px solid var(--border); border-bottom: 1px solid var(--border); padding-top: 16px; }
+.s-editorial .btn { font-family: inherit; cursor: pointer; background: var(--text); color: #fff; border: 0; padding: 12px 22px; font-family: var(--font-body); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; font-size: 13px; }
+.s-editorial .btn2 { font-family: inherit; cursor: pointer; background: transparent; color: var(--accent); border: 0; border-bottom: 2px solid var(--accent); padding: 12px 0; font-weight: 600; }
+.s-editorial .input { font-family: inherit; color: var(--text); width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--border); padding: 10px 0; font-family: var(--font-body); }
+.s-editorial .tag { color: var(--accent); text-transform: uppercase; letter-spacing: .15em; font-size: 12px; font-weight: 600; }
+.s-editorial .muted { color: var(--muted); }
+.s-editorial .input::placeholder { color: var(--muted); opacity: 1; }
+.s-editorial :focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; }
+.s-swiss {
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --text: #000000;
+  --muted: #4A4A4A;
+  --accent: #D7141A;
+  --on-accent: #FFFFFF;
+  --accent-2: #000000;
+  --border: #000000;
+  --radius: 0px;
+  --font-head: 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+.s-swiss { background: var(--bg); color: var(--text); font-family: var(--font-body); }
+.s-swiss h1 { font-family: var(--font-head); color: var(--text); font-weight: 900; font-size: 3rem; line-height: .95; letter-spacing: -0.04em; }
+.s-swiss .card { background: var(--surface); border-left: 8px solid var(--accent); padding-left: 20px; }
+.s-swiss .btn { font-family: inherit; cursor: pointer; background: var(--accent); color: var(--on-accent); border: 0; padding: 14px 24px; font-weight: 700; }
+.s-swiss .btn2 { font-family: inherit; cursor: pointer; background: transparent; color: var(--text); border: 2px solid var(--border); padding: 12px 22px; font-weight: 700; }
+.s-swiss .input { font-family: inherit; color: var(--text); width: 100%; background: #fff; border: 0; border-bottom: 2px solid var(--border); padding: 10px 0; }
+.s-swiss .tag { background: var(--text); color: #fff; padding: 2px 8px; font-weight: 700; font-size: 12px; }
+.s-swiss .muted { color: var(--muted); }
+.s-swiss .input::placeholder { color: var(--muted); opacity: 1; }
+.s-swiss :focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; }
+.s-minimalism {
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --text: #111111;
+  --muted: #5F5F5F;
+  --accent: #1F5C4A;
+  --on-accent: #FFFFFF;
+  --accent-2: #F2F2F2;
+  --border: #E6E6E6;
+  --radius: 6px;
+  --font-head: 'DM Sans', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+}
+.s-minimalism { background: var(--bg); color: var(--text); font-family: var(--font-body); }
+.s-minimalism h1 { font-family: var(--font-head); color: var(--text); font-weight: 500; letter-spacing: -0.02em; }
+.s-minimalism .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.s-minimalism .btn { font-family: inherit; cursor: pointer; background: var(--accent); color: var(--on-accent); border: 0; border-radius: var(--radius); padding: 12px 20px; font-weight: 500; }
+.s-minimalism .btn2 { font-family: inherit; cursor: pointer; background: transparent; color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 20px; font-weight: 500; }
+.s-minimalism .input { font-family: inherit; color: var(--text); width: 100%; background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; }
+.s-minimalism .tag { background: var(--accent-2); color: var(--muted); border-radius: var(--radius); padding: 2px 8px; font-size: 13px; }
+.s-minimalism .muted { color: var(--muted); }
+.s-minimalism .input::placeholder { color: var(--muted); opacity: 1; }
+.s-minimalism :focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; }
+.s-maximalism {
+  --bg: #FFE14D;
+  --surface: #FFFFFF;
+  --text: #120A2A;
+  --muted: #3B2F5C;
+  --accent: #6A00F4;
+  --on-accent: #FFFFFF;
+  --accent-2: #FF3D7F;
+  --border: #120A2A;
+  --radius: 18px;
+  --font-head: 'Abril Fatface', system-ui, sans-serif;
+  --font-body: 'Work Sans', system-ui, sans-serif;
+}
+.s-maximalism { background: var(--bg); color: var(--text); font-family: var(--font-body); background: var(--bg); border: 14px solid transparent; border-image: repeating-linear-gradient(45deg, #FF3D7F 0 10px, #6A00F4 10px 20px, #00C389 20px 30px) 14; }
+.s-maximalism h1 { font-family: var(--font-head); color: var(--text); font-size: 3rem; line-height: 1; color: var(--accent); text-shadow: 3px 3px 0 var(--accent-2); }
+.s-maximalism .card { background: var(--surface); border: 4px solid var(--border); border-radius: var(--radius); box-shadow: 10px 10px 0 var(--accent-2), 20px 20px 0 var(--accent); transform: rotate(-1deg); }
+.s-maximalism .btn { font-family: inherit; cursor: pointer; background: var(--accent); color: var(--on-accent); border: 3px solid var(--border); border-radius: 999px; padding: 12px 24px; font-weight: 700; box-shadow: 4px 4px 0 var(--border); }
+.s-maximalism .btn2 { font-family: inherit; cursor: pointer; background: #00C389; color: var(--text); border: 3px solid var(--border); border-radius: 999px; padding: 12px 24px; font-weight: 700; }
+.s-maximalism .input { font-family: inherit; color: var(--text); width: 100%; background: #fff; border: 3px solid var(--border); border-radius: 12px; padding: 12px; }
+.s-maximalism .tag { background: var(--accent-2); color: var(--text); border: 2px solid var(--border); border-radius: 999px; padding: 2px 10px; font-weight: 700; transform: rotate(4deg); display: inline-block; }
+.s-maximalism .muted { color: var(--muted); }
+.s-maximalism .input::placeholder { color: var(--muted); opacity: 1; }
+.s-maximalism :focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; }
+.s-luxury-typography {
+  --bg: #0E0E0E;
+  --surface: #151413;
+  --text: #F2EDE4;
+  --muted: #B8AFA2;
+  --accent: #C9A96E;
+  --on-accent: #0E0E0E;
+  --accent-2: #2A2723;
+  --border: #C9A96E;
+  --radius: 0px;
+  --font-head: 'Cormorant Garamond', serif;
+  --font-body: 'Montserrat', system-ui, sans-serif;
+}
+.s-luxury-typography { background: var(--bg); color: var(--text); font-family: var(--font-body); }
+.s-luxury-typography h1 { font-family: var(--font-head); color: var(--text); font-weight: 500; font-size: 3rem; letter-spacing: .02em; line-height: 1.05; }
+.s-luxury-typography .card { background: var(--surface); border: 1px solid rgba(201,169,110,.5); padding: 32px; }
+.s-luxury-typography .btn { font-family: inherit; cursor: pointer; background: var(--accent); color: var(--on-accent); border: 0; padding: 14px 30px; font-family: var(--font-body); font-size: 12px; letter-spacing: .25em; text-transform: uppercase; }
+.s-luxury-typography .btn2 { font-family: inherit; cursor: pointer; background: transparent; color: var(--text); border: 1px solid var(--border); padding: 14px 30px; font-size: 12px; letter-spacing: .25em; text-transform: uppercase; }
+.s-luxury-typography .input { font-family: inherit; color: var(--text); width: 100%; background: transparent; color: var(--text); border: 0; border-bottom: 1px solid var(--border); padding: 12px 0; letter-spacing: .05em; }
+.s-luxury-typography .tag { color: var(--accent); letter-spacing: .3em; text-transform: uppercase; font-size: 11px; }
+.s-luxury-typography .muted { color: var(--muted); }
+.s-luxury-typography .input::placeholder { color: var(--muted); opacity: 1; }
+.s-luxury-typography :focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; }
+.s-conceptual-sketch {
+  --bg: #FAFAF6;
+  --surface: #FFFFFF;
+  --text: #2B2B2B;
+  --muted: #555555;
+  --accent: #2F5E99;
+  --on-accent: #FFFFFF;
+  --accent-2: #FFE066;
+  --border: #2B2B2B;
+  --radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  --font-head: 'Architects Daughter', system-ui, sans-serif;
+  --font-body: 'Patrick Hand', system-ui, sans-serif;
+}
+.s-conceptual-sketch { background: var(--bg); color: var(--text); font-family: var(--font-body); background-image: linear-gradient(#E9EEF5 1px, transparent 1px), linear-gradient(90deg, #E9EEF5 1px, transparent 1px); background-size: 20px 20px; font-size: 19px; }
+.s-conceptual-sketch h1 { font-family: var(--font-head); color: var(--text); }
+.s-conceptual-sketch .card { background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius); box-shadow: 3px 4px 0 rgba(0,0,0,.12); }
+.s-conceptual-sketch .btn { font-family: inherit; cursor: pointer; background: var(--accent); color: var(--on-accent); border: 2px solid var(--border); border-radius: 15px 225px 15px 255px / 255px 15px 225px 15px; padding: 10px 20px; font-family: var(--font-head); }
+.s-conceptual-sketch .btn2 { font-family: inherit; cursor: pointer; background: #fff; color: var(--text); border: 2px dashed var(--border); border-radius: 225px 15px 255px 15px / 15px 255px 15px 225px; padding: 10px 20px; font-family: var(--font-head); }
+.s-conceptual-sketch .input { font-family: inherit; color: var(--text); width: 100%; background: #fff; border: 2px solid var(--border); border-radius: 225px 10px 205px 10px / 10px 205px 10px 225px; padding: 10px 14px; font-family: var(--font-body); font-size: 19px; }
+.s-conceptual-sketch .tag { background: linear-gradient(transparent 45%, var(--accent-2) 45%); padding: 0 4px; font-family: var(--font-head); }
+.s-conceptual-sketch .muted { color: var(--muted); }
+.s-conceptual-sketch .input::placeholder { color: var(--muted); opacity: 1; }
+.s-conceptual-sketch :focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; }
+.s-ethereal {
+  --bg: #FBF7FF;
+  --surface: rgba(255,255,255,0.75);
+  --text: #3A3152;
+  --muted: #5E5578;
+  --accent: #5B4B8A;
+  --on-accent: #FFFFFF;
+  --accent-2: #F7D9E3;
+  --border: rgba(91,75,138,0.15);
+  --radius: 28px;
+  --font-head: 'Cormorant Garamond', serif;
+  --font-body: 'Quicksand', system-ui, sans-serif;
+}
+.s-ethereal { background: var(--bg); color: var(--text); font-family: var(--font-body); background: radial-gradient(circle at 20% 20%, #F7D9E3 0, transparent 45%), radial-gradient(circle at 80% 30%, #DCE6FF 0, transparent 45%), radial-gradient(circle at 50% 90%, #E9DDFF 0, transparent 50%), var(--bg); }
+.s-ethereal h1 { font-family: var(--font-head); color: var(--text); font-weight: 500; font-style: italic; font-size: 2.8rem; }
+.s-ethereal .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 0 60px rgba(214,190,255,.45); }
+.s-ethereal .btn { font-family: inherit; cursor: pointer; background: var(--accent); color: var(--on-accent); border: 0; border-radius: 999px; padding: 12px 26px; font-weight: 600; box-shadow: 0 8px 30px rgba(91,75,138,.3); }
+.s-ethereal .btn2 { font-family: inherit; cursor: pointer; background: rgba(255,255,255,.6); color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 12px 26px; }
+.s-ethereal .input { font-family: inherit; color: var(--text); width: 100%; background: rgba(255,255,255,.8); border: 1px solid var(--border); border-radius: 999px; padding: 12px 18px; }
+.s-ethereal .tag { background: var(--accent-2); color: var(--text); border-radius: 999px; padding: 2px 12px; }
+.s-ethereal .muted { color: var(--muted); }
+.s-ethereal .input::placeholder { color: var(--muted); opacity: 1; }
+.s-ethereal :focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; }
+.s-bohemian {
+  --bg: #F4EBDD;
+  --surface: #FBF6EE;
+  --text: #3E2C23;
+  --muted: #6E5646;
+  --accent: #A84E2C;
+  --on-accent: #FFFFFF;
+  --accent-2: #5E6B33;
+  --border: #D9C4A8;
+  --radius: 40% 60% 55% 45% / 45% 40% 60% 55%;
+  --font-head: 'Fraunces', serif;
+  --font-body: 'Nunito Sans', system-ui, sans-serif;
+}
+.s-bohemian { background: var(--bg); color: var(--text); font-family: var(--font-body); }
+.s-bohemian h1 { font-family: var(--font-head); color: var(--text); font-weight: 600; }
+.s-bohemian .card { background: var(--surface); border-radius: 28px 60px 28px 60px; border: 2px solid var(--border); box-shadow: 0 10px 30px rgba(62,44,35,.08); }
+.s-bohemian .btn { font-family: inherit; cursor: pointer; background: var(--accent); color: var(--on-accent); border: 0; border-radius: 999px; padding: 12px 24px; font-weight: 700; }
+.s-bohemian .btn2 { font-family: inherit; cursor: pointer; background: transparent; color: var(--text); border: 2px solid var(--accent-2); border-radius: 999px; padding: 12px 24px; font-weight: 700; }
+.s-bohemian .input { font-family: inherit; color: var(--text); width: 100%; background: #fff; border: 2px solid var(--border); border-radius: 999px; padding: 12px 18px; }
+.s-bohemian .tag { background: var(--accent-2); color: #fff; border-radius: 999px; padding: 2px 12px; font-weight: 700; }
+.s-bohemian .muted { color: var(--muted); }
+.s-bohemian .input::placeholder { color: var(--muted); opacity: 1; }
+.s-bohemian :focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; }
+.s-victorian {
+  --bg: #F1E6CF;
+  --surface: #FAF3E3;
+  --text: #2B1B17;
+  --muted: #5A4636;
+  --accent: #7B1E3A;
+  --on-accent: #FFFFFF;
+  --accent-2: #B08D57;
+  --border: #7A5C3A;
+  --radius: 2px;
+  --font-head: 'IM Fell English', serif;
+  --font-body: 'EB Garamond', Georgia, serif;
+}
+.s-victorian { background: var(--bg); color: var(--text); font-family: var(--font-body); }
+.s-victorian h1 { font-family: var(--font-head); color: var(--text); font-size: 2.6rem; line-height: 1.05; }
+.s-victorian .card { background: var(--surface); border: 3px double var(--border); outline: 1px solid var(--accent-2); outline-offset: -9px; padding: 28px; }
+.s-victorian .btn { font-family: inherit; cursor: pointer; background: var(--accent); color: var(--on-accent); border: 2px solid var(--accent-2); padding: 12px 24px; font-family: var(--font-body); font-size: 17px; letter-spacing: .05em; }
+.s-victorian .btn2 { font-family: inherit; cursor: pointer; background: transparent; color: var(--text); border: 1px solid var(--border); padding: 12px 24px; font-family: var(--font-body); font-style: italic; }
+.s-victorian .input { font-family: inherit; color: var(--text); width: 100%; background: #fff8ec; border: 1px solid var(--border); padding: 10px 12px; font-family: var(--font-body); font-size: 17px; }
+.s-victorian .tag { color: var(--accent); font-variant: small-caps; letter-spacing: .1em; border-bottom: 1px solid var(--accent-2); }
+.s-victorian .card::after { content: '\2766'; display: block; text-align: center; color: var(--accent-2); margin-top: 12px; font-size: 20px; }
+.s-victorian .muted { color: var(--muted); }
+.s-victorian .input::placeholder { color: var(--muted); opacity: 1; }
+.s-victorian :focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; }
+.s-cyberpunk {
+  --bg: #0B0C10;
+  --surface: #14161D;
+  --text: #E6F6FF;
+  --muted: #9AB0C0;
+  --accent: #F5E50A;
+  --on-accent: #0B0C10;
+  --accent-2: #00E1F0;
+  --border: #00E1F0;
+  --radius: 0px;
+  --font-head: 'Rajdhani', system-ui, sans-serif;
+  --font-body: 'Share Tech Mono', system-ui, sans-serif;
+}
+.s-cyberpunk { background: var(--bg); color: var(--text); font-family: var(--font-body); }
+.s-cyberpunk h1 { font-family: var(--font-head); color: var(--text); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; font-size: 2.8rem; }
+.s-cyberpunk .card { background: var(--surface); border: 1px solid rgba(0,225,240,.5); clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px)); box-shadow: inset 0 0 30px rgba(0,225,240,.08); }
+.s-cyberpunk .btn { font-family: inherit; cursor: pointer; background: var(--accent); color: var(--on-accent); border: 0; padding: 12px 26px; font-family: var(--font-head); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; clip-path: polygon(0 0, 100% 0, 100% 70%, 88% 100%, 0 100%); }
+.s-cyberpunk .btn2 { font-family: inherit; cursor: pointer; background: transparent; color: var(--accent-2); border: 1px solid var(--accent-2); padding: 12px 26px; font-family: var(--font-head); text-transform: uppercase; letter-spacing: .12em; }
+.s-cyberpunk .input { font-family: inherit; color: var(--text); width: 100%; background: #07080B; color: var(--text); border: 0; border-left: 3px solid var(--accent); padding: 12px; font-family: var(--font-body); }
+.s-cyberpunk .tag { background: #C8102E; color: #fff; padding: 2px 8px; font-family: var(--font-head); text-transform: uppercase; letter-spacing: .1em; font-weight: 700; }
+.s-cyberpunk .muted { color: var(--muted); }
+.s-cyberpunk .input::placeholder { color: var(--muted); opacity: 1; }
+.s-cyberpunk :focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; }
+.s-wabi-sabi {
+  --bg: #EEEAE3;
+  --surface: #F6F3EE;
+  --text: #38332E;
+  --muted: #6B635A;
+  --accent: #7A5A40;
+  --on-accent: #FFFFFF;
+  --accent-2: #B7AE9C;
+  --border: #D3CBBE;
+  --radius: 3px 8px 4px 10px;
+  --font-head: 'Shippori Mincho', serif;
+  --font-body: 'Zen Kaku Gothic New', system-ui, sans-serif;
+}
+.s-wabi-sabi { background: var(--bg); color: var(--text); font-family: var(--font-body); }
+.s-wabi-sabi h1 { font-family: var(--font-head); color: var(--text); font-weight: 500; letter-spacing: .02em; }
+.s-wabi-sabi .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 2px 0 rgba(56,51,46,.05); background-image: radial-gradient(rgba(56,51,46,.035) 1px, transparent 1px); background-size: 3px 3px; }
+.s-wabi-sabi .btn { font-family: inherit; cursor: pointer; background: var(--accent); color: var(--on-accent); border: 0; border-radius: 4px 10px 5px 8px; padding: 12px 24px; letter-spacing: .05em; }
+.s-wabi-sabi .btn2 { font-family: inherit; cursor: pointer; background: transparent; color: var(--text); border: 1px solid var(--accent-2); border-radius: 8px 4px 10px 5px; padding: 12px 24px; }
+.s-wabi-sabi .input { font-family: inherit; color: var(--text); width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--accent-2); padding: 10px 2px; }
+.s-wabi-sabi .tag { color: var(--muted); border: 1px solid var(--border); border-radius: 2px 6px 3px 5px; padding: 2px 10px; font-size: 13px; }
+.s-wabi-sabi .muted { color: var(--muted); }
+.s-wabi-sabi .input::placeholder { color: var(--muted); opacity: 1; }
+.s-wabi-sabi :focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; }</style>
+</head>
+<body>
+<header><h1>UI styles gallery</h1><p>The same components in 22 styles. Built from tools/styles_data.py.</p></header>
+<main class="grid">
+<figure><div class="ui s-claymorphism">
+  <span class="tag">Claymorphism</span>
+  <h1>Get paid on time</h1>
+  <p class="muted">A short line of body text to show the reading size and colour.</p>
+  <div class="card">
+    <strong>Invoice #1042</strong>
+    <p class="muted">Due in 3 days. 2 reminders sent.</p>
+    <input class="input" placeholder="Add a note" aria-label="Add a note">
+  </div>
+  <div class="row">
+    <button class="btn">Send reminder</button>
+    <button class="btn2">Preview</button>
+  </div>
+</div><figcaption>Claymorphism</figcaption></figure>
+<figure><div class="ui s-cybercore">
+  <span class="tag">Cybercore</span>
+  <h1>Get paid on time</h1>
+  <p class="muted">A short line of body text to show the reading size and colour.</p>
+  <div class="card">
+    <strong>Invoice #1042</strong>
+    <p class="muted">Due in 3 days. 2 reminders sent.</p>
+    <input class="input" placeholder="Add a note" aria-label="Add a note">
+  </div>
+  <div class="row">
+    <button class="btn">Send reminder</button>
+    <button class="btn2">Preview</button>
+  </div>
+</div><figcaption>Cybercore</figcaption></figure>
+<figure><div class="ui s-neo-brutalism">
+  <span class="tag">Neo-Brutalism</span>
+  <h1>Get paid on time</h1>
+  <p class="muted">A short line of body text to show the reading size and colour.</p>
+  <div class="card">
+    <strong>Invoice #1042</strong>
+    <p class="muted">Due in 3 days. 2 reminders sent.</p>
+    <input class="input" placeholder="Add a note" aria-label="Add a note">
+  </div>
+  <div class="row">
+    <button class="btn">Send reminder</button>
+    <button class="btn2">Preview</button>
+  </div>
+</div><figcaption>Neo-Brutalism</figcaption></figure>
+<figure><div class="ui s-scrapbook">
+  <span class="tag">Scrapbook</span>
+  <h1>Get paid on time</h1>
+  <p class="muted">A short line of body text to show the reading size and colour.</p>
+  <div class="card">
+    <strong>Invoice #1042</strong>
+    <p class="muted">Due in 3 days. 2 reminders sent.</p>
+    <input class="input" placeholder="Add a note" aria-label="Add a note">
+  </div>
+  <div class="row">
+    <button class="btn">Send reminder</button>
+    <button class="btn2">Preview</button>
+  </div>
+</div><figcaption>Scrapbook</figcaption></figure>
+<figure><div class="ui s-surrealism">
+  <span class="tag">Surrealism</span>
+  <h1>Get paid on time</h1>
+  <p class="muted">A short line of body text to show the reading size and colour.</p>
+  <div class="card">
+    <strong>Invoice #1042</strong>
+    <p class="muted">Due in 3 days. 2 reminders sent.</p>
+    <input class="input" placeholder="Add a note" aria-label="Add a note">
+  </div>
+  <div class="row">
+    <button class="btn">Send reminder</button>
+    <button class="btn2">Preview</button>
+  </div>
+</div><figcaption>Surrealism</figcaption></figure>
+<figure><div class="ui s-y2k">
+  <span class="tag">Y2K Aesthetic</span>
+  <h1>Get paid on time</h1>
+  <p class="muted">A short line of body text to show the reading size and colour.</p>
+  <div class="card">
+    <strong>Invoice #1042</strong>
+    <p class="muted">Due in 3 days. 2 reminders sent.</p>
+    <input class="input" placeholder="Add a note" aria-label="Add a note">
+  </div>
+  <div class="row">
+    <button class="btn">Send reminder</button>
+    <button class="btn2">Preview</button>
+  </div>
+</div><figcaption>Y2K Aesthetic</figcaption></figure>
+<figure><div class="ui s-pixel-art">
+  <span class="tag">Pixel Art</span>
+  <h1>Get paid on time</h1>
+  <p class="muted">A short line of body text to show the reading size and colour.</p>
+  <div class="card">
+    <strong>Invoice #1042</strong>
+    <p class="muted">Due in 3 days. 2 reminders sent.</p>
+    <input class="input" placeholder="Add a note" aria-label="Add a note">
+  </div>
+  <div class="row">
+    <button class="btn">Send reminder</button>
+    <button class="btn2">Preview</button>
+  </div>
+</div><figcaption>Pixel Art</figcaption></figure>
+<figure><div class="ui s-synthwave">
+  <span class="tag">Synthwave</span>
+  <h1>Get paid on time</h1>
+  <p class="muted">A short line of body text to show the reading size and colour.</p>
+  <div class="card">
+    <strong>Invoice #1042</strong>
+    <p class="muted">Due in 3 days. 2 reminders sent.</p>
+    <input class="input" placeholder="Add a note" aria-label="Add a note">
+  </div>
+  <div class="row">
+    <button class="btn">Send reminder</button>
+    <button class="btn2">Preview</button>
+  </div>
+</div><figcaption>Synthwave</figcaption></figure>
+<figure><div class="ui s-glassmorphism">
+  <span class="tag">Glassmorphism</span>
+  <h1>Get paid on time</h1>
+  <p class="muted">A short line of body text to show the reading size and colour.</p>
+  <div class="card">
+    <strong>Invoice #1042</strong>
+    <p class="muted">Due in 3 days. 2 reminders sent.</p>
+    <input class="input" placeholder="Add a note" aria-label="Add a note">
+  </div>
+  <div class="row">
+    <button class="btn">Send reminder</button>
+    <button class="btn2">Preview</button>
+  </div>
+</div><figcaption>Glassmorphism</figcaption></figure>
+<figure><div class="ui s-neumorphism">
+  <span class="tag">Neumorphism</span>
+  <h1>Get paid on time</h1>
+  <p class="muted">A short line of body text to show the reading size and colour.</p>
+  <div class="card">
+    <strong>Invoice #1042</strong>
+    <p class="muted">Due in 3 days. 2 reminders sent.</p>
+    <input class="input" placeholder="Add a note" aria-label="Add a note">
+  </div>
+  <div class="row">
+    <button class="btn">Send reminder</button>
+    <button class="btn2">Preview</button>
+  </div>
+</div><figcaption>Neumorphism</figcaption></figure>
+<figure><div class="ui s-bento-grid">
+  <span class="tag">Bento Grid</span>
+  <h1>Get paid on time</h1>
+  <p class="muted">A short line of body text to show the reading size and colour.</p>
+  <div class="card">
+    <strong>Invoice #1042</strong>
+    <p class="muted">Due in 3 days. 2 reminders sent.</p>
+    <input class="input" placeholder="Add a note" aria-label="Add a note">
+  </div>
+  <div class="row">
+    <button class="btn">Send reminder</button>
+    <button class="btn2">Preview</button>
+  </div>
+</div><figcaption>Bento Grid</figcaption></figure>
+<figure><div class="ui s-editorial">
+  <span class="tag">Editorial Design</span>
+  <h1>Get paid on time</h1>
+  <p class="muted">A short line of body text to show the reading size and colour.</p>
+  <div class="card">
+    <strong>Invoice #1042</strong>
+    <p class="muted">Due in 3 days. 2 reminders sent.</p>
+    <input class="input" placeholder="Add a note" aria-label="Add a note">
+  </div>
+  <div class="row">
+    <button class="btn">Send reminder</button>
+    <button class="btn2">Preview</button>
+  </div>
+</div><figcaption>Editorial Design</figcaption></figure>
+<figure><div class="ui s-swiss">
+  <span class="tag">Swiss Design</span>
+  <h1>Get paid on time</h1>
+  <p class="muted">A short line of body text to show the reading size and colour.</p>
+  <div class="card">
+    <strong>Invoice #1042</strong>
+    <p class="muted">Due in 3 days. 2 reminders sent.</p>
+    <input class="input" placeholder="Add a note" aria-label="Add a note">
+  </div>
+  <div class="row">
+    <button class="btn">Send reminder</button>
+    <button class="btn2">Preview</button>
+  </div>
+</div><figcaption>Swiss Design</figcaption></figure>
+<figure><div class="ui s-minimalism">
+  <span class="tag">Minimalism</span>
+  <h1>Get paid on time</h1>
+  <p class="muted">A short line of body text to show the reading size and colour.</p>
+  <div class="card">
+    <strong>Invoice #1042</strong>
+    <p class="muted">Due in 3 days. 2 reminders sent.</p>
+    <input class="input" placeholder="Add a note" aria-label="Add a note">
+  </div>
+  <div class="row">
+    <button class="btn">Send reminder</button>
+    <button class="btn2">Preview</button>
+  </div>
+</div><figcaption>Minimalism</figcaption></figure>
+<figure><div class="ui s-maximalism">
+  <span class="tag">Maximalism</span>
+  <h1>Get paid on time</h1>
+  <p class="muted">A short line of body text to show the reading size and colour.</p>
+  <div class="card">
+    <strong>Invoice #1042</strong>
+    <p class="muted">Due in 3 days. 2 reminders sent.</p>
+    <input class="input" placeholder="Add a note" aria-label="Add a note">
+  </div>
+  <div class="row">
+    <button class="btn">Send reminder</button>
+    <button class="btn2">Preview</button>
+  </div>
+</div><figcaption>Maximalism</figcaption></figure>
+<figure><div class="ui s-luxury-typography">
+  <span class="tag">Luxury Typography</span>
+  <h1>Get paid on time</h1>
+  <p class="muted">A short line of body text to show the reading size and colour.</p>
+  <div class="card">
+    <strong>Invoice #1042</strong>
+    <p class="muted">Due in 3 days. 2 reminders sent.</p>
+    <input class="input" placeholder="Add a note" aria-label="Add a note">
+  </div>
+  <div class="row">
+    <button class="btn">Send reminder</button>
+    <button class="btn2">Preview</button>
+  </div>
+</div><figcaption>Luxury Typography</figcaption></figure>
+<figure><div class="ui s-conceptual-sketch">
+  <span class="tag">Conceptual Sketch</span>
+  <h1>Get paid on time</h1>
+  <p class="muted">A short line of body text to show the reading size and colour.</p>
+  <div class="card">
+    <strong>Invoice #1042</strong>
+    <p class="muted">Due in 3 days. 2 reminders sent.</p>
+    <input class="input" placeholder="Add a note" aria-label="Add a note">
+  </div>
+  <div class="row">
+    <button class="btn">Send reminder</button>
+    <button class="btn2">Preview</button>
+  </div>
+</div><figcaption>Conceptual Sketch</figcaption></figure>
+<figure><div class="ui s-ethereal">
+  <span class="tag">Ethereal</span>
+  <h1>Get paid on time</h1>
+  <p class="muted">A short line of body text to show the reading size and colour.</p>
+  <div class="card">
+    <strong>Invoice #1042</strong>
+    <p class="muted">Due in 3 days. 2 reminders sent.</p>
+    <input class="input" placeholder="Add a note" aria-label="Add a note">
+  </div>
+  <div class="row">
+    <button class="btn">Send reminder</button>
+    <button class="btn2">Preview</button>
+  </div>
+</div><figcaption>Ethereal</figcaption></figure>
+<figure><div class="ui s-bohemian">
+  <span class="tag">Bohemian</span>
+  <h1>Get paid on time</h1>
+  <p class="muted">A short line of body text to show the reading size and colour.</p>
+  <div class="card">
+    <strong>Invoice #1042</strong>
+    <p class="muted">Due in 3 days. 2 reminders sent.</p>
+    <input class="input" placeholder="Add a note" aria-label="Add a note">
+  </div>
+  <div class="row">
+    <button class="btn">Send reminder</button>
+    <button class="btn2">Preview</button>
+  </div>
+</div><figcaption>Bohemian</figcaption></figure>
+<figure><div class="ui s-victorian">
+  <span class="tag">Victorian</span>
+  <h1>Get paid on time</h1>
+  <p class="muted">A short line of body text to show the reading size and colour.</p>
+  <div class="card">
+    <strong>Invoice #1042</strong>
+    <p class="muted">Due in 3 days. 2 reminders sent.</p>
+    <input class="input" placeholder="Add a note" aria-label="Add a note">
+  </div>
+  <div class="row">
+    <button class="btn">Send reminder</button>
+    <button class="btn2">Preview</button>
+  </div>
+</div><figcaption>Victorian</figcaption></figure>
+<figure><div class="ui s-cyberpunk">
+  <span class="tag">Cyberpunk</span>
+  <h1>Get paid on time</h1>
+  <p class="muted">A short line of body text to show the reading size and colour.</p>
+  <div class="card">
+    <strong>Invoice #1042</strong>
+    <p class="muted">Due in 3 days. 2 reminders sent.</p>
+    <input class="input" placeholder="Add a note" aria-label="Add a note">
+  </div>
+  <div class="row">
+    <button class="btn">Send reminder</button>
+    <button class="btn2">Preview</button>
+  </div>
+</div><figcaption>Cyberpunk</figcaption></figure>
+<figure><div class="ui s-wabi-sabi">
+  <span class="tag">Wabi-Sabi</span>
+  <h1>Get paid on time</h1>
+  <p class="muted">A short line of body text to show the reading size and colour.</p>
+  <div class="card">
+    <strong>Invoice #1042</strong>
+    <p class="muted">Due in 3 days. 2 reminders sent.</p>
+    <input class="input" placeholder="Add a note" aria-label="Add a note">
+  </div>
+  <div class="row">
+    <button class="btn">Send reminder</button>
+    <button class="btn2">Preview</button>
+  </div>
+</div><figcaption>Wabi-Sabi</figcaption></figure>
+</main>
+</body>
+</html>

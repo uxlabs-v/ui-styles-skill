@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Style preview</title>
+<!-- 1. Paste the style's Google Fonts <link> here -->
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; }
+.ui { min-height: 100vh; padding: 48px 32px; display: flex; flex-direction: column; gap: 16px; max-width: 720px; margin: 0 auto; }
+.ui h1 { margin: 0; font-size: 2.4rem; line-height: 1.1; }
+.ui p { margin: 0; }
+.ui .card { padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+.ui .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.ui .tag { align-self: flex-start; }
+/* 2. Paste the style's CSS block (the :root variables and rules) below */
+
+</style>
+</head>
+<body>
+<div class="ui ">
+  <span class="tag">Style name</span>
+  <h1>Get paid on time</h1>
+  <p class="muted">A short line of body text to show the reading size and colour.</p>
+  <div class="card">
+    <strong>Invoice #1042</strong>
+    <p class="muted">Due in 3 days. 2 reminders sent.</p>
+    <input class="input" placeholder="Add a note" aria-label="Add a note">
+  </div>
+  <div class="row">
+    <button class="btn">Send reminder</button>
+    <button class="btn2">Preview</button>
+  </div>
+</div>
+</body>
+</html>
