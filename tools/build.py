@@ -110,19 +110,58 @@ def font_link(styles):
 
 
 MARKUP = """<div class="ui {cls}">
-  <span class="tag">{tag}</span>
-  <h1>{title}</h1>
-  <p class="muted">A short line of body text to show the reading size and colour.</p>
-  <div class="card">
-    <strong>Invoice #1042</strong>
-    <p class="muted">Due in 3 days. 2 reminders sent.</p>
-    <input class="input" placeholder="Add a note" aria-label="Add a note">
-  </div>
-  <div class="row">
-    <button class="btn">Send reminder</button>
-    <button class="btn2">Preview</button>
+  <nav class="nav">
+    <span class="brand"><span class="mark"></span>studio</span>
+    <span class="links"><a>Work</a><a>About</a></span>
+    <button class="btn2 small">Sign in</button>
+  </nav>
+  <section class="hero">
+    <span class="tag">{num}</span>
+    <h1>{name}</h1>
+    <p class="muted">{feel}</p>
+    <div class="row">
+      <button class="btn">Get started</button>
+      <button class="btn2">Browse work</button>
+    </div>
+  </section>
+  <input class="input" placeholder="Search projects" aria-label="Search projects">
+  <div class="cards">
+    <div class="card">
+      <span class="aa">Aa</span>
+      <span class="muted small">{fonts}</span>
+    </div>
+    <div class="card">
+      <span class="swatches"><i style="background:var(--text)"></i><i style="background:var(--accent)"></i><i style="background:var(--accent-2)"></i><i style="background:var(--bg)"></i></span>
+      <span class="muted small">Palette</span>
+    </div>
   </div>
 </div>"""
+
+LAYOUT_CSS = """
+.ui { display: flex; flex-direction: column; gap: 18px; overflow: hidden; }
+.ui p { margin: 0; }
+.ui h1 { margin: 0; line-height: 1.05; overflow-wrap: anywhere; }
+.ui .nav { display: flex; align-items: center; gap: 14px; }
+.ui .brand { display: flex; align-items: center; gap: 8px; font-family: var(--font-head); font-weight: 700; color: var(--text); }
+.ui .mark { width: 18px; height: 18px; background: var(--accent); border-radius: 5px; display: inline-block; }
+.ui .links { display: flex; gap: 14px; margin-left: auto; font-size: 14px; color: var(--muted); }
+.ui .btn2.small { padding: 6px 14px; font-size: 13px; }
+.ui .hero { display: flex; flex-direction: column; gap: 14px; padding: 10px 0 4px; }
+.ui .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.ui .tag { align-self: flex-start; }
+.ui .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.ui .cards .card { padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; min-height: 104px; }
+.ui .aa { font-family: var(--font-head); font-size: 2.2rem; line-height: 1; color: var(--text); }
+.ui .small { font-size: 12px; }
+.ui .swatches { display: flex; }
+.ui .swatches i { width: 28px; height: 28px; border-radius: 50%; margin-right: -6px; box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px rgba(0,0,0,.12); }
+"""
+
+
+def markup_for(s, num):
+    f = s["fonts"]
+    fonts = f["head"] if f["head"] == f["body"] else "%s + %s" % (f["head"], f["body"])
+    return MARKUP.format(cls="s-" + s["slug"], num=num, name=s["name"], feel=s["feel"], fonts=fonts)
 
 
 # ---------- reference files ----------
@@ -210,27 +249,23 @@ body { margin: 0; font-family: system-ui, sans-serif; background: #111; color: #
 header { padding: 32px 32px 8px; }
 header h1 { margin: 0 0 4px; font-size: 22px; }
 header p { margin: 0; color: #aaa; font-size: 14px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; padding: 24px 32px 48px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 20px; padding: 24px 32px 48px; }
 figure { margin: 0; }
 figcaption { font-size: 13px; color: #bbb; padding: 8px 2px 0; }
-.ui { padding: 28px 24px; min-height: 400px; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; gap: 14px; }
-.ui h1 { margin: 0; font-size: 2rem; line-height: 1.1; }
-.ui p { margin: 0; }
-.ui .card { padding: 20px; display: flex; flex-direction: column; gap: 10px; }
-.ui .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
-.ui .tag { align-self: flex-start; }
-"""
+.ui { padding: 22px 24px 26px; border-radius: 14px; }
+.ui h1 { font-size: 2.1rem; }
+""" + LAYOUT_CSS
 
 
 def gallery(styles):
     css = [PAGE_CSS]
     figs = []
-    for s in styles:
+    for i, s in enumerate(styles, 1):
         cls = "s-" + s["slug"]
         css.append(root_vars(s, "." + cls))
         css.append(style_css(s, "." + cls))
         figs.append("<figure>%s<figcaption>%s</figcaption></figure>" % (
-            MARKUP.format(cls=cls, tag=s["name"], title="Get paid on time"), s["name"]))
+            markup_for(s, "%02d / %d" % (i, len(styles))), s["name"]))
     return """<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -242,7 +277,7 @@ def gallery(styles):
 <style>%s</style>
 </head>
 <body>
-<header><h1>UI styles gallery</h1><p>The same components in %d styles. Built from tools/styles_data.py.</p></header>
+<header><h1>UI styles gallery</h1><p>The same home screen in %d styles. Built from tools/styles_data.py.</p></header>
 <main class="grid">
 %s
 </main>
@@ -261,18 +296,14 @@ TEMPLATE = """<!DOCTYPE html>
 <style>
 * { box-sizing: border-box; }
 body { margin: 0; }
-.ui { min-height: 100vh; padding: 48px 32px; display: flex; flex-direction: column; gap: 16px; max-width: 720px; margin: 0 auto; }
-.ui h1 { margin: 0; font-size: 2.4rem; line-height: 1.1; }
-.ui p { margin: 0; }
-.ui .card { padding: 24px; display: flex; flex-direction: column; gap: 12px; }
-.ui .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
-.ui .tag { align-self: flex-start; }
-/* 2. Paste the style's CSS block (the :root variables and rules) below */
+.ui { min-height: 100vh; padding: 28px 32px 48px; max-width: 720px; margin: 0 auto; }
+.ui h1 { font-size: 3rem; }
+""" + LAYOUT_CSS + """/* 2. Paste the style's CSS block (the :root variables and rules) below */
 
 </style>
 </head>
 <body>
-""" + MARKUP.format(cls="", tag="Style name", title="Get paid on time") + """
+""" + MARKUP.format(cls="", num="Style", name="Style name", feel="One line on what this style feels like.", fonts="Heading + body font") + """
 </body>
 </html>
 """

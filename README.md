@@ -2,7 +2,7 @@
 
 22 visual styles for Claude, from Claymorphism to Wabi-Sabi. Name a style and Claude applies it to your UI, builds a concept, or writes a brand direction, using real tokens instead of guesses.
 
-![The same invoice card and buttons rendered in Claymorphism, Cybercore, Neo-Brutalism, Scrapbook, Surrealism and Y2K styles](docs/gallery-preview.jpg)
+![The same home screen rendered in Claymorphism, Cybercore, Neo-Brutalism, Scrapbook, Surrealism and Y2K styles, each with the style name as its header](docs/gallery-preview.jpg)
 
 ## The styles
 
@@ -37,8 +37,8 @@ It maps the style onto your existing components and Tailwind theme instead of cr
 |------|------------|
 | `ui-styles/SKILL.md` | How Claude picks a style and applies it |
 | `ui-styles/styles/*.md` | One reference file per style |
-| `ui-styles/preview/gallery.html` | The same components in all 22 styles. Open it in a browser. |
-| `ui-styles/preview/template.html` | Starter page for building a concept in one style |
+| `ui-styles/preview/gallery.html` | The same home screen in all 22 styles, each titled with its style name. Open it in a browser. |
+| `ui-styles/preview/template.html` | Starter home screen for building a concept in one style |
 | `tools/styles_data.py` | The source for every style. Edit here to change or add one. |
 | `tools/build.py` | Rebuilds the style files and gallery and checks contrast |
 

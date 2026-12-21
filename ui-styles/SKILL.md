@@ -60,7 +60,7 @@ From the style file's Brand identity, Imagery and Image prompt sections, give: a
 Pick one as the base (layout, type, colour) and borrow one or two signature details from the other (a shadow, a texture, a shape). Say clearly which is which. Mixing two full styles usually looks like neither.
 
 ### "Show me all the styles"
-Open `preview/gallery.html`, which shows the same components in all 22 styles.
+Open `preview/gallery.html`, which shows the same home screen in all 22 styles, each titled with its style name.
 
 ## Rules
 

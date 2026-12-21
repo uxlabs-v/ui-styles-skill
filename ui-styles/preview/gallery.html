@@ -12,15 +12,29 @@ body { margin: 0; font-family: system-ui, sans-serif; background: #111; color: #
 header { padding: 32px 32px 8px; }
 header h1 { margin: 0 0 4px; font-size: 22px; }
 header p { margin: 0; color: #aaa; font-size: 14px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; padding: 24px 32px 48px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 20px; padding: 24px 32px 48px; }
 figure { margin: 0; }
 figcaption { font-size: 13px; color: #bbb; padding: 8px 2px 0; }
-.ui { padding: 28px 24px; min-height: 400px; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; gap: 14px; }
-.ui h1 { margin: 0; font-size: 2rem; line-height: 1.1; }
+.ui { padding: 22px 24px 26px; border-radius: 14px; }
+.ui h1 { font-size: 2.1rem; }
+
+.ui { display: flex; flex-direction: column; gap: 18px; overflow: hidden; }
 .ui p { margin: 0; }
-.ui .card { padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+.ui h1 { margin: 0; line-height: 1.05; overflow-wrap: anywhere; }
+.ui .nav { display: flex; align-items: center; gap: 14px; }
+.ui .brand { display: flex; align-items: center; gap: 8px; font-family: var(--font-head); font-weight: 700; color: var(--text); }
+.ui .mark { width: 18px; height: 18px; background: var(--accent); border-radius: 5px; display: inline-block; }
+.ui .links { display: flex; gap: 14px; margin-left: auto; font-size: 14px; color: var(--muted); }
+.ui .btn2.small { padding: 6px 14px; font-size: 13px; }
+.ui .hero { display: flex; flex-direction: column; gap: 14px; padding: 10px 0 4px; }
 .ui .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
 .ui .tag { align-self: flex-start; }
+.ui .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.ui .cards .card { padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; min-height: 104px; }
+.ui .aa { font-family: var(--font-head); font-size: 2.2rem; line-height: 1; color: var(--text); }
+.ui .small { font-size: 12px; }
+.ui .swatches { display: flex; }
+.ui .swatches i { width: 28px; height: 28px; border-radius: 50%; margin-right: -6px; box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px rgba(0,0,0,.12); }
 
 .s-claymorphism {
   --bg: #F1EBFF;
@@ -532,314 +546,600 @@ figcaption { font-size: 13px; color: #bbb; padding: 8px 2px 0; }
 .s-wabi-sabi :focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; }</style>
 </head>
 <body>
-<header><h1>UI styles gallery</h1><p>The same components in 22 styles. Built from tools/styles_data.py.</p></header>
+<header><h1>UI styles gallery</h1><p>The same home screen in 22 styles. Built from tools/styles_data.py.</p></header>
 <main class="grid">
 <figure><div class="ui s-claymorphism">
-  <span class="tag">Claymorphism</span>
-  <h1>Get paid on time</h1>
-  <p class="muted">A short line of body text to show the reading size and colour.</p>
-  <div class="card">
-    <strong>Invoice #1042</strong>
-    <p class="muted">Due in 3 days. 2 reminders sent.</p>
-    <input class="input" placeholder="Add a note" aria-label="Add a note">
-  </div>
-  <div class="row">
-    <button class="btn">Send reminder</button>
-    <button class="btn2">Preview</button>
+  <nav class="nav">
+    <span class="brand"><span class="mark"></span>studio</span>
+    <span class="links"><a>Work</a><a>About</a></span>
+    <button class="btn2 small">Sign in</button>
+  </nav>
+  <section class="hero">
+    <span class="tag">01 / 22</span>
+    <h1>Claymorphism</h1>
+    <p class="muted">Soft, puffy, toy like 3D shapes that look squeezed out of clay.</p>
+    <div class="row">
+      <button class="btn">Get started</button>
+      <button class="btn2">Browse work</button>
+    </div>
+  </section>
+  <input class="input" placeholder="Search projects" aria-label="Search projects">
+  <div class="cards">
+    <div class="card">
+      <span class="aa">Aa</span>
+      <span class="muted small">Nunito</span>
+    </div>
+    <div class="card">
+      <span class="swatches"><i style="background:var(--text)"></i><i style="background:var(--accent)"></i><i style="background:var(--accent-2)"></i><i style="background:var(--bg)"></i></span>
+      <span class="muted small">Palette</span>
+    </div>
   </div>
 </div><figcaption>Claymorphism</figcaption></figure>
 <figure><div class="ui s-cybercore">
-  <span class="tag">Cybercore</span>
-  <h1>Get paid on time</h1>
-  <p class="muted">A short line of body text to show the reading size and colour.</p>
-  <div class="card">
-    <strong>Invoice #1042</strong>
-    <p class="muted">Due in 3 days. 2 reminders sent.</p>
-    <input class="input" placeholder="Add a note" aria-label="Add a note">
-  </div>
-  <div class="row">
-    <button class="btn">Send reminder</button>
-    <button class="btn2">Preview</button>
+  <nav class="nav">
+    <span class="brand"><span class="mark"></span>studio</span>
+    <span class="links"><a>Work</a><a>About</a></span>
+    <button class="btn2 small">Sign in</button>
+  </nav>
+  <section class="hero">
+    <span class="tag">02 / 22</span>
+    <h1>Cybercore</h1>
+    <p class="muted">Early internet tech chaos: acid green, terminal text, wireframe globes, chrome and glitches.</p>
+    <div class="row">
+      <button class="btn">Get started</button>
+      <button class="btn2">Browse work</button>
+    </div>
+  </section>
+  <input class="input" placeholder="Search projects" aria-label="Search projects">
+  <div class="cards">
+    <div class="card">
+      <span class="aa">Aa</span>
+      <span class="muted small">Space Mono</span>
+    </div>
+    <div class="card">
+      <span class="swatches"><i style="background:var(--text)"></i><i style="background:var(--accent)"></i><i style="background:var(--accent-2)"></i><i style="background:var(--bg)"></i></span>
+      <span class="muted small">Palette</span>
+    </div>
   </div>
 </div><figcaption>Cybercore</figcaption></figure>
 <figure><div class="ui s-neo-brutalism">
-  <span class="tag">Neo-Brutalism</span>
-  <h1>Get paid on time</h1>
-  <p class="muted">A short line of body text to show the reading size and colour.</p>
-  <div class="card">
-    <strong>Invoice #1042</strong>
-    <p class="muted">Due in 3 days. 2 reminders sent.</p>
-    <input class="input" placeholder="Add a note" aria-label="Add a note">
-  </div>
-  <div class="row">
-    <button class="btn">Send reminder</button>
-    <button class="btn2">Preview</button>
+  <nav class="nav">
+    <span class="brand"><span class="mark"></span>studio</span>
+    <span class="links"><a>Work</a><a>About</a></span>
+    <button class="btn2 small">Sign in</button>
+  </nav>
+  <section class="hero">
+    <span class="tag">03 / 22</span>
+    <h1>Neo-Brutalism</h1>
+    <p class="muted">Bold, raw and loud: thick black outlines, hard offset shadows, flat bright colour.</p>
+    <div class="row">
+      <button class="btn">Get started</button>
+      <button class="btn2">Browse work</button>
+    </div>
+  </section>
+  <input class="input" placeholder="Search projects" aria-label="Search projects">
+  <div class="cards">
+    <div class="card">
+      <span class="aa">Aa</span>
+      <span class="muted small">Archivo Black + Space Grotesk</span>
+    </div>
+    <div class="card">
+      <span class="swatches"><i style="background:var(--text)"></i><i style="background:var(--accent)"></i><i style="background:var(--accent-2)"></i><i style="background:var(--bg)"></i></span>
+      <span class="muted small">Palette</span>
+    </div>
   </div>
 </div><figcaption>Neo-Brutalism</figcaption></figure>
 <figure><div class="ui s-scrapbook">
-  <span class="tag">Scrapbook</span>
-  <h1>Get paid on time</h1>
-  <p class="muted">A short line of body text to show the reading size and colour.</p>
-  <div class="card">
-    <strong>Invoice #1042</strong>
-    <p class="muted">Due in 3 days. 2 reminders sent.</p>
-    <input class="input" placeholder="Add a note" aria-label="Add a note">
-  </div>
-  <div class="row">
-    <button class="btn">Send reminder</button>
-    <button class="btn2">Preview</button>
+  <nav class="nav">
+    <span class="brand"><span class="mark"></span>studio</span>
+    <span class="links"><a>Work</a><a>About</a></span>
+    <button class="btn2 small">Sign in</button>
+  </nav>
+  <section class="hero">
+    <span class="tag">04 / 22</span>
+    <h1>Scrapbook</h1>
+    <p class="muted">Handmade collage: paper scraps, tape, stickers, handwriting and slightly tilted photos.</p>
+    <div class="row">
+      <button class="btn">Get started</button>
+      <button class="btn2">Browse work</button>
+    </div>
+  </section>
+  <input class="input" placeholder="Search projects" aria-label="Search projects">
+  <div class="cards">
+    <div class="card">
+      <span class="aa">Aa</span>
+      <span class="muted small">Caveat + Karla</span>
+    </div>
+    <div class="card">
+      <span class="swatches"><i style="background:var(--text)"></i><i style="background:var(--accent)"></i><i style="background:var(--accent-2)"></i><i style="background:var(--bg)"></i></span>
+      <span class="muted small">Palette</span>
+    </div>
   </div>
 </div><figcaption>Scrapbook</figcaption></figure>
 <figure><div class="ui s-surrealism">
-  <span class="tag">Surrealism</span>
-  <h1>Get paid on time</h1>
-  <p class="muted">A short line of body text to show the reading size and colour.</p>
-  <div class="card">
-    <strong>Invoice #1042</strong>
-    <p class="muted">Due in 3 days. 2 reminders sent.</p>
-    <input class="input" placeholder="Add a note" aria-label="Add a note">
-  </div>
-  <div class="row">
-    <button class="btn">Send reminder</button>
-    <button class="btn2">Preview</button>
+  <nav class="nav">
+    <span class="brand"><span class="mark"></span>studio</span>
+    <span class="links"><a>Work</a><a>About</a></span>
+    <button class="btn2 small">Sign in</button>
+  </nav>
+  <section class="hero">
+    <span class="tag">05 / 22</span>
+    <h1>Surrealism</h1>
+    <p class="muted">Dreamlike and uncanny: impossible objects, floating shapes, arches, odd scale and soft skies.</p>
+    <div class="row">
+      <button class="btn">Get started</button>
+      <button class="btn2">Browse work</button>
+    </div>
+  </section>
+  <input class="input" placeholder="Search projects" aria-label="Search projects">
+  <div class="cards">
+    <div class="card">
+      <span class="aa">Aa</span>
+      <span class="muted small">Playfair Display + Inter</span>
+    </div>
+    <div class="card">
+      <span class="swatches"><i style="background:var(--text)"></i><i style="background:var(--accent)"></i><i style="background:var(--accent-2)"></i><i style="background:var(--bg)"></i></span>
+      <span class="muted small">Palette</span>
+    </div>
   </div>
 </div><figcaption>Surrealism</figcaption></figure>
 <figure><div class="ui s-y2k">
-  <span class="tag">Y2K Aesthetic</span>
-  <h1>Get paid on time</h1>
-  <p class="muted">A short line of body text to show the reading size and colour.</p>
-  <div class="card">
-    <strong>Invoice #1042</strong>
-    <p class="muted">Due in 3 days. 2 reminders sent.</p>
-    <input class="input" placeholder="Add a note" aria-label="Add a note">
-  </div>
-  <div class="row">
-    <button class="btn">Send reminder</button>
-    <button class="btn2">Preview</button>
+  <nav class="nav">
+    <span class="brand"><span class="mark"></span>studio</span>
+    <span class="links"><a>Work</a><a>About</a></span>
+    <button class="btn2 small">Sign in</button>
+  </nav>
+  <section class="hero">
+    <span class="tag">06 / 22</span>
+    <h1>Y2K Aesthetic</h1>
+    <p class="muted">Turn of the millennium optimism: chrome, bubbles, iridescent gradients, stars and glossy buttons.</p>
+    <div class="row">
+      <button class="btn">Get started</button>
+      <button class="btn2">Browse work</button>
+    </div>
+  </section>
+  <input class="input" placeholder="Search projects" aria-label="Search projects">
+  <div class="cards">
+    <div class="card">
+      <span class="aa">Aa</span>
+      <span class="muted small">Syne + Rubik</span>
+    </div>
+    <div class="card">
+      <span class="swatches"><i style="background:var(--text)"></i><i style="background:var(--accent)"></i><i style="background:var(--accent-2)"></i><i style="background:var(--bg)"></i></span>
+      <span class="muted small">Palette</span>
+    </div>
   </div>
 </div><figcaption>Y2K Aesthetic</figcaption></figure>
 <figure><div class="ui s-pixel-art">
-  <span class="tag">Pixel Art</span>
-  <h1>Get paid on time</h1>
-  <p class="muted">A short line of body text to show the reading size and colour.</p>
-  <div class="card">
-    <strong>Invoice #1042</strong>
-    <p class="muted">Due in 3 days. 2 reminders sent.</p>
-    <input class="input" placeholder="Add a note" aria-label="Add a note">
-  </div>
-  <div class="row">
-    <button class="btn">Send reminder</button>
-    <button class="btn2">Preview</button>
+  <nav class="nav">
+    <span class="brand"><span class="mark"></span>studio</span>
+    <span class="links"><a>Work</a><a>About</a></span>
+    <button class="btn2 small">Sign in</button>
+  </nav>
+  <section class="hero">
+    <span class="tag">07 / 22</span>
+    <h1>Pixel Art</h1>
+    <p class="muted">Retro game graphics: chunky pixels, limited palette, stepped borders and bitmap fonts.</p>
+    <div class="row">
+      <button class="btn">Get started</button>
+      <button class="btn2">Browse work</button>
+    </div>
+  </section>
+  <input class="input" placeholder="Search projects" aria-label="Search projects">
+  <div class="cards">
+    <div class="card">
+      <span class="aa">Aa</span>
+      <span class="muted small">Press Start 2P + VT323</span>
+    </div>
+    <div class="card">
+      <span class="swatches"><i style="background:var(--text)"></i><i style="background:var(--accent)"></i><i style="background:var(--accent-2)"></i><i style="background:var(--bg)"></i></span>
+      <span class="muted small">Palette</span>
+    </div>
   </div>
 </div><figcaption>Pixel Art</figcaption></figure>
 <figure><div class="ui s-synthwave">
-  <span class="tag">Synthwave</span>
-  <h1>Get paid on time</h1>
-  <p class="muted">A short line of body text to show the reading size and colour.</p>
-  <div class="card">
-    <strong>Invoice #1042</strong>
-    <p class="muted">Due in 3 days. 2 reminders sent.</p>
-    <input class="input" placeholder="Add a note" aria-label="Add a note">
-  </div>
-  <div class="row">
-    <button class="btn">Send reminder</button>
-    <button class="btn2">Preview</button>
+  <nav class="nav">
+    <span class="brand"><span class="mark"></span>studio</span>
+    <span class="links"><a>Work</a><a>About</a></span>
+    <button class="btn2 small">Sign in</button>
+  </nav>
+  <section class="hero">
+    <span class="tag">08 / 22</span>
+    <h1>Synthwave</h1>
+    <p class="muted">1980s neon nights: purple dusk, pink and cyan glow, chrome type and a grid running to a sunset.</p>
+    <div class="row">
+      <button class="btn">Get started</button>
+      <button class="btn2">Browse work</button>
+    </div>
+  </section>
+  <input class="input" placeholder="Search projects" aria-label="Search projects">
+  <div class="cards">
+    <div class="card">
+      <span class="aa">Aa</span>
+      <span class="muted small">Orbitron + Inter</span>
+    </div>
+    <div class="card">
+      <span class="swatches"><i style="background:var(--text)"></i><i style="background:var(--accent)"></i><i style="background:var(--accent-2)"></i><i style="background:var(--bg)"></i></span>
+      <span class="muted small">Palette</span>
+    </div>
   </div>
 </div><figcaption>Synthwave</figcaption></figure>
 <figure><div class="ui s-glassmorphism">
-  <span class="tag">Glassmorphism</span>
-  <h1>Get paid on time</h1>
-  <p class="muted">A short line of body text to show the reading size and colour.</p>
-  <div class="card">
-    <strong>Invoice #1042</strong>
-    <p class="muted">Due in 3 days. 2 reminders sent.</p>
-    <input class="input" placeholder="Add a note" aria-label="Add a note">
-  </div>
-  <div class="row">
-    <button class="btn">Send reminder</button>
-    <button class="btn2">Preview</button>
+  <nav class="nav">
+    <span class="brand"><span class="mark"></span>studio</span>
+    <span class="links"><a>Work</a><a>About</a></span>
+    <button class="btn2 small">Sign in</button>
+  </nav>
+  <section class="hero">
+    <span class="tag">09 / 22</span>
+    <h1>Glassmorphism</h1>
+    <p class="muted">Frosted glass panels floating over a colourful background, with blur and a bright edge.</p>
+    <div class="row">
+      <button class="btn">Get started</button>
+      <button class="btn2">Browse work</button>
+    </div>
+  </section>
+  <input class="input" placeholder="Search projects" aria-label="Search projects">
+  <div class="cards">
+    <div class="card">
+      <span class="aa">Aa</span>
+      <span class="muted small">Plus Jakarta Sans</span>
+    </div>
+    <div class="card">
+      <span class="swatches"><i style="background:var(--text)"></i><i style="background:var(--accent)"></i><i style="background:var(--accent-2)"></i><i style="background:var(--bg)"></i></span>
+      <span class="muted small">Palette</span>
+    </div>
   </div>
 </div><figcaption>Glassmorphism</figcaption></figure>
 <figure><div class="ui s-neumorphism">
-  <span class="tag">Neumorphism</span>
-  <h1>Get paid on time</h1>
-  <p class="muted">A short line of body text to show the reading size and colour.</p>
-  <div class="card">
-    <strong>Invoice #1042</strong>
-    <p class="muted">Due in 3 days. 2 reminders sent.</p>
-    <input class="input" placeholder="Add a note" aria-label="Add a note">
-  </div>
-  <div class="row">
-    <button class="btn">Send reminder</button>
-    <button class="btn2">Preview</button>
+  <nav class="nav">
+    <span class="brand"><span class="mark"></span>studio</span>
+    <span class="links"><a>Work</a><a>About</a></span>
+    <button class="btn2 small">Sign in</button>
+  </nav>
+  <section class="hero">
+    <span class="tag">10 / 22</span>
+    <h1>Neumorphism</h1>
+    <p class="muted">Soft extruded plastic: elements pushed out of, or pressed into, a single coloured surface.</p>
+    <div class="row">
+      <button class="btn">Get started</button>
+      <button class="btn2">Browse work</button>
+    </div>
+  </section>
+  <input class="input" placeholder="Search projects" aria-label="Search projects">
+  <div class="cards">
+    <div class="card">
+      <span class="aa">Aa</span>
+      <span class="muted small">Manrope</span>
+    </div>
+    <div class="card">
+      <span class="swatches"><i style="background:var(--text)"></i><i style="background:var(--accent)"></i><i style="background:var(--accent-2)"></i><i style="background:var(--bg)"></i></span>
+      <span class="muted small">Palette</span>
+    </div>
   </div>
 </div><figcaption>Neumorphism</figcaption></figure>
 <figure><div class="ui s-bento-grid">
-  <span class="tag">Bento Grid</span>
-  <h1>Get paid on time</h1>
-  <p class="muted">A short line of body text to show the reading size and colour.</p>
-  <div class="card">
-    <strong>Invoice #1042</strong>
-    <p class="muted">Due in 3 days. 2 reminders sent.</p>
-    <input class="input" placeholder="Add a note" aria-label="Add a note">
-  </div>
-  <div class="row">
-    <button class="btn">Send reminder</button>
-    <button class="btn2">Preview</button>
+  <nav class="nav">
+    <span class="brand"><span class="mark"></span>studio</span>
+    <span class="links"><a>Work</a><a>About</a></span>
+    <button class="btn2 small">Sign in</button>
+  </nav>
+  <section class="hero">
+    <span class="tag">11 / 22</span>
+    <h1>Bento Grid</h1>
+    <p class="muted">A tidy grid of rounded tiles in different sizes, each holding one idea, like a bento box.</p>
+    <div class="row">
+      <button class="btn">Get started</button>
+      <button class="btn2">Browse work</button>
+    </div>
+  </section>
+  <input class="input" placeholder="Search projects" aria-label="Search projects">
+  <div class="cards">
+    <div class="card">
+      <span class="aa">Aa</span>
+      <span class="muted small">Inter</span>
+    </div>
+    <div class="card">
+      <span class="swatches"><i style="background:var(--text)"></i><i style="background:var(--accent)"></i><i style="background:var(--accent-2)"></i><i style="background:var(--bg)"></i></span>
+      <span class="muted small">Palette</span>
+    </div>
   </div>
 </div><figcaption>Bento Grid</figcaption></figure>
 <figure><div class="ui s-editorial">
-  <span class="tag">Editorial Design</span>
-  <h1>Get paid on time</h1>
-  <p class="muted">A short line of body text to show the reading size and colour.</p>
-  <div class="card">
-    <strong>Invoice #1042</strong>
-    <p class="muted">Due in 3 days. 2 reminders sent.</p>
-    <input class="input" placeholder="Add a note" aria-label="Add a note">
-  </div>
-  <div class="row">
-    <button class="btn">Send reminder</button>
-    <button class="btn2">Preview</button>
+  <nav class="nav">
+    <span class="brand"><span class="mark"></span>studio</span>
+    <span class="links"><a>Work</a><a>About</a></span>
+    <button class="btn2 small">Sign in</button>
+  </nav>
+  <section class="hero">
+    <span class="tag">12 / 22</span>
+    <h1>Editorial Design</h1>
+    <p class="muted">Magazine layout: big serif headlines, columns, rules, pull quotes and confident white space.</p>
+    <div class="row">
+      <button class="btn">Get started</button>
+      <button class="btn2">Browse work</button>
+    </div>
+  </section>
+  <input class="input" placeholder="Search projects" aria-label="Search projects">
+  <div class="cards">
+    <div class="card">
+      <span class="aa">Aa</span>
+      <span class="muted small">Playfair Display + Source Serif 4</span>
+    </div>
+    <div class="card">
+      <span class="swatches"><i style="background:var(--text)"></i><i style="background:var(--accent)"></i><i style="background:var(--accent-2)"></i><i style="background:var(--bg)"></i></span>
+      <span class="muted small">Palette</span>
+    </div>
   </div>
 </div><figcaption>Editorial Design</figcaption></figure>
 <figure><div class="ui s-swiss">
-  <span class="tag">Swiss Design</span>
-  <h1>Get paid on time</h1>
-  <p class="muted">A short line of body text to show the reading size and colour.</p>
-  <div class="card">
-    <strong>Invoice #1042</strong>
-    <p class="muted">Due in 3 days. 2 reminders sent.</p>
-    <input class="input" placeholder="Add a note" aria-label="Add a note">
-  </div>
-  <div class="row">
-    <button class="btn">Send reminder</button>
-    <button class="btn2">Preview</button>
+  <nav class="nav">
+    <span class="brand"><span class="mark"></span>studio</span>
+    <span class="links"><a>Work</a><a>About</a></span>
+    <button class="btn2 small">Sign in</button>
+  </nav>
+  <section class="hero">
+    <span class="tag">13 / 22</span>
+    <h1>Swiss Design</h1>
+    <p class="muted">The International Typographic Style: strict grid, sans serif, flush left, asymmetric balance, red, black and white.</p>
+    <div class="row">
+      <button class="btn">Get started</button>
+      <button class="btn2">Browse work</button>
+    </div>
+  </section>
+  <input class="input" placeholder="Search projects" aria-label="Search projects">
+  <div class="cards">
+    <div class="card">
+      <span class="aa">Aa</span>
+      <span class="muted small">Inter</span>
+    </div>
+    <div class="card">
+      <span class="swatches"><i style="background:var(--text)"></i><i style="background:var(--accent)"></i><i style="background:var(--accent-2)"></i><i style="background:var(--bg)"></i></span>
+      <span class="muted small">Palette</span>
+    </div>
   </div>
 </div><figcaption>Swiss Design</figcaption></figure>
 <figure><div class="ui s-minimalism">
-  <span class="tag">Minimalism</span>
-  <h1>Get paid on time</h1>
-  <p class="muted">A short line of body text to show the reading size and colour.</p>
-  <div class="card">
-    <strong>Invoice #1042</strong>
-    <p class="muted">Due in 3 days. 2 reminders sent.</p>
-    <input class="input" placeholder="Add a note" aria-label="Add a note">
-  </div>
-  <div class="row">
-    <button class="btn">Send reminder</button>
-    <button class="btn2">Preview</button>
+  <nav class="nav">
+    <span class="brand"><span class="mark"></span>studio</span>
+    <span class="links"><a>Work</a><a>About</a></span>
+    <button class="btn2 small">Sign in</button>
+  </nav>
+  <section class="hero">
+    <span class="tag">14 / 22</span>
+    <h1>Minimalism</h1>
+    <p class="muted">Only what is needed: lots of white space, few elements, one accent, quiet type.</p>
+    <div class="row">
+      <button class="btn">Get started</button>
+      <button class="btn2">Browse work</button>
+    </div>
+  </section>
+  <input class="input" placeholder="Search projects" aria-label="Search projects">
+  <div class="cards">
+    <div class="card">
+      <span class="aa">Aa</span>
+      <span class="muted small">DM Sans</span>
+    </div>
+    <div class="card">
+      <span class="swatches"><i style="background:var(--text)"></i><i style="background:var(--accent)"></i><i style="background:var(--accent-2)"></i><i style="background:var(--bg)"></i></span>
+      <span class="muted small">Palette</span>
+    </div>
   </div>
 </div><figcaption>Minimalism</figcaption></figure>
 <figure><div class="ui s-maximalism">
-  <span class="tag">Maximalism</span>
-  <h1>Get paid on time</h1>
-  <p class="muted">A short line of body text to show the reading size and colour.</p>
-  <div class="card">
-    <strong>Invoice #1042</strong>
-    <p class="muted">Due in 3 days. 2 reminders sent.</p>
-    <input class="input" placeholder="Add a note" aria-label="Add a note">
-  </div>
-  <div class="row">
-    <button class="btn">Send reminder</button>
-    <button class="btn2">Preview</button>
+  <nav class="nav">
+    <span class="brand"><span class="mark"></span>studio</span>
+    <span class="links"><a>Work</a><a>About</a></span>
+    <button class="btn2 small">Sign in</button>
+  </nav>
+  <section class="hero">
+    <span class="tag">15 / 22</span>
+    <h1>Maximalism</h1>
+    <p class="muted">More is more: clashing colours, patterns, layered type, stickers and energy everywhere.</p>
+    <div class="row">
+      <button class="btn">Get started</button>
+      <button class="btn2">Browse work</button>
+    </div>
+  </section>
+  <input class="input" placeholder="Search projects" aria-label="Search projects">
+  <div class="cards">
+    <div class="card">
+      <span class="aa">Aa</span>
+      <span class="muted small">Abril Fatface + Work Sans</span>
+    </div>
+    <div class="card">
+      <span class="swatches"><i style="background:var(--text)"></i><i style="background:var(--accent)"></i><i style="background:var(--accent-2)"></i><i style="background:var(--bg)"></i></span>
+      <span class="muted small">Palette</span>
+    </div>
   </div>
 </div><figcaption>Maximalism</figcaption></figure>
 <figure><div class="ui s-luxury-typography">
-  <span class="tag">Luxury Typography</span>
-  <h1>Get paid on time</h1>
-  <p class="muted">A short line of body text to show the reading size and colour.</p>
-  <div class="card">
-    <strong>Invoice #1042</strong>
-    <p class="muted">Due in 3 days. 2 reminders sent.</p>
-    <input class="input" placeholder="Add a note" aria-label="Add a note">
-  </div>
-  <div class="row">
-    <button class="btn">Send reminder</button>
-    <button class="btn2">Preview</button>
+  <nav class="nav">
+    <span class="brand"><span class="mark"></span>studio</span>
+    <span class="links"><a>Work</a><a>About</a></span>
+    <button class="btn2 small">Sign in</button>
+  </nav>
+  <section class="hero">
+    <span class="tag">16 / 22</span>
+    <h1>Luxury Typography</h1>
+    <p class="muted">Quiet expensive: high contrast serif, wide tracking, black and cream, a touch of gold.</p>
+    <div class="row">
+      <button class="btn">Get started</button>
+      <button class="btn2">Browse work</button>
+    </div>
+  </section>
+  <input class="input" placeholder="Search projects" aria-label="Search projects">
+  <div class="cards">
+    <div class="card">
+      <span class="aa">Aa</span>
+      <span class="muted small">Cormorant Garamond + Montserrat</span>
+    </div>
+    <div class="card">
+      <span class="swatches"><i style="background:var(--text)"></i><i style="background:var(--accent)"></i><i style="background:var(--accent-2)"></i><i style="background:var(--bg)"></i></span>
+      <span class="muted small">Palette</span>
+    </div>
   </div>
 </div><figcaption>Luxury Typography</figcaption></figure>
 <figure><div class="ui s-conceptual-sketch">
-  <span class="tag">Conceptual Sketch</span>
-  <h1>Get paid on time</h1>
-  <p class="muted">A short line of body text to show the reading size and colour.</p>
-  <div class="card">
-    <strong>Invoice #1042</strong>
-    <p class="muted">Due in 3 days. 2 reminders sent.</p>
-    <input class="input" placeholder="Add a note" aria-label="Add a note">
-  </div>
-  <div class="row">
-    <button class="btn">Send reminder</button>
-    <button class="btn2">Preview</button>
+  <nav class="nav">
+    <span class="brand"><span class="mark"></span>studio</span>
+    <span class="links"><a>Work</a><a>About</a></span>
+    <button class="btn2 small">Sign in</button>
+  </nav>
+  <section class="hero">
+    <span class="tag">17 / 22</span>
+    <h1>Conceptual Sketch</h1>
+    <p class="muted">Hand drawn concept: pencil lines, wobbly boxes, highlighter and notes, like a page from a designer's notebook.</p>
+    <div class="row">
+      <button class="btn">Get started</button>
+      <button class="btn2">Browse work</button>
+    </div>
+  </section>
+  <input class="input" placeholder="Search projects" aria-label="Search projects">
+  <div class="cards">
+    <div class="card">
+      <span class="aa">Aa</span>
+      <span class="muted small">Architects Daughter + Patrick Hand</span>
+    </div>
+    <div class="card">
+      <span class="swatches"><i style="background:var(--text)"></i><i style="background:var(--accent)"></i><i style="background:var(--accent-2)"></i><i style="background:var(--bg)"></i></span>
+      <span class="muted small">Palette</span>
+    </div>
   </div>
 </div><figcaption>Conceptual Sketch</figcaption></figure>
 <figure><div class="ui s-ethereal">
-  <span class="tag">Ethereal</span>
-  <h1>Get paid on time</h1>
-  <p class="muted">A short line of body text to show the reading size and colour.</p>
-  <div class="card">
-    <strong>Invoice #1042</strong>
-    <p class="muted">Due in 3 days. 2 reminders sent.</p>
-    <input class="input" placeholder="Add a note" aria-label="Add a note">
-  </div>
-  <div class="row">
-    <button class="btn">Send reminder</button>
-    <button class="btn2">Preview</button>
+  <nav class="nav">
+    <span class="brand"><span class="mark"></span>studio</span>
+    <span class="links"><a>Work</a><a>About</a></span>
+    <button class="btn2 small">Sign in</button>
+  </nav>
+  <section class="hero">
+    <span class="tag">18 / 22</span>
+    <h1>Ethereal</h1>
+    <p class="muted">Airy and weightless: pastel gradients, soft glows, light serif type and lots of breathing room.</p>
+    <div class="row">
+      <button class="btn">Get started</button>
+      <button class="btn2">Browse work</button>
+    </div>
+  </section>
+  <input class="input" placeholder="Search projects" aria-label="Search projects">
+  <div class="cards">
+    <div class="card">
+      <span class="aa">Aa</span>
+      <span class="muted small">Cormorant Garamond + Quicksand</span>
+    </div>
+    <div class="card">
+      <span class="swatches"><i style="background:var(--text)"></i><i style="background:var(--accent)"></i><i style="background:var(--accent-2)"></i><i style="background:var(--bg)"></i></span>
+      <span class="muted small">Palette</span>
+    </div>
   </div>
 </div><figcaption>Ethereal</figcaption></figure>
 <figure><div class="ui s-bohemian">
-  <span class="tag">Bohemian</span>
-  <h1>Get paid on time</h1>
-  <p class="muted">A short line of body text to show the reading size and colour.</p>
-  <div class="card">
-    <strong>Invoice #1042</strong>
-    <p class="muted">Due in 3 days. 2 reminders sent.</p>
-    <input class="input" placeholder="Add a note" aria-label="Add a note">
-  </div>
-  <div class="row">
-    <button class="btn">Send reminder</button>
-    <button class="btn2">Preview</button>
+  <nav class="nav">
+    <span class="brand"><span class="mark"></span>studio</span>
+    <span class="links"><a>Work</a><a>About</a></span>
+    <button class="btn2 small">Sign in</button>
+  </nav>
+  <section class="hero">
+    <span class="tag">19 / 22</span>
+    <h1>Bohemian</h1>
+    <p class="muted">Warm and free spirited: terracotta, olive and sand, organic shapes, textiles and hand made patterns.</p>
+    <div class="row">
+      <button class="btn">Get started</button>
+      <button class="btn2">Browse work</button>
+    </div>
+  </section>
+  <input class="input" placeholder="Search projects" aria-label="Search projects">
+  <div class="cards">
+    <div class="card">
+      <span class="aa">Aa</span>
+      <span class="muted small">Fraunces + Nunito Sans</span>
+    </div>
+    <div class="card">
+      <span class="swatches"><i style="background:var(--text)"></i><i style="background:var(--accent)"></i><i style="background:var(--accent-2)"></i><i style="background:var(--bg)"></i></span>
+      <span class="muted small">Palette</span>
+    </div>
   </div>
 </div><figcaption>Bohemian</figcaption></figure>
 <figure><div class="ui s-victorian">
-  <span class="tag">Victorian</span>
-  <h1>Get paid on time</h1>
-  <p class="muted">A short line of body text to show the reading size and colour.</p>
-  <div class="card">
-    <strong>Invoice #1042</strong>
-    <p class="muted">Due in 3 days. 2 reminders sent.</p>
-    <input class="input" placeholder="Add a note" aria-label="Add a note">
-  </div>
-  <div class="row">
-    <button class="btn">Send reminder</button>
-    <button class="btn2">Preview</button>
+  <nav class="nav">
+    <span class="brand"><span class="mark"></span>studio</span>
+    <span class="links"><a>Work</a><a>About</a></span>
+    <button class="btn2 small">Sign in</button>
+  </nav>
+  <section class="hero">
+    <span class="tag">20 / 22</span>
+    <h1>Victorian</h1>
+    <p class="muted">Ornate 19th century: parchment, deep burgundy and brass, decorative frames, flourishes and old style serifs.</p>
+    <div class="row">
+      <button class="btn">Get started</button>
+      <button class="btn2">Browse work</button>
+    </div>
+  </section>
+  <input class="input" placeholder="Search projects" aria-label="Search projects">
+  <div class="cards">
+    <div class="card">
+      <span class="aa">Aa</span>
+      <span class="muted small">IM Fell English + EB Garamond</span>
+    </div>
+    <div class="card">
+      <span class="swatches"><i style="background:var(--text)"></i><i style="background:var(--accent)"></i><i style="background:var(--accent-2)"></i><i style="background:var(--bg)"></i></span>
+      <span class="muted small">Palette</span>
+    </div>
   </div>
 </div><figcaption>Victorian</figcaption></figure>
 <figure><div class="ui s-cyberpunk">
-  <span class="tag">Cyberpunk</span>
-  <h1>Get paid on time</h1>
-  <p class="muted">A short line of body text to show the reading size and colour.</p>
-  <div class="card">
-    <strong>Invoice #1042</strong>
-    <p class="muted">Due in 3 days. 2 reminders sent.</p>
-    <input class="input" placeholder="Add a note" aria-label="Add a note">
-  </div>
-  <div class="row">
-    <button class="btn">Send reminder</button>
-    <button class="btn2">Preview</button>
+  <nav class="nav">
+    <span class="brand"><span class="mark"></span>studio</span>
+    <span class="links"><a>Work</a><a>About</a></span>
+    <button class="btn2 small">Sign in</button>
+  </nav>
+  <section class="hero">
+    <span class="tag">21 / 22</span>
+    <h1>Cyberpunk</h1>
+    <p class="muted">Dystopian high tech: dark city, warning yellow, cyan and red, clipped corners, HUD lines and glitch.</p>
+    <div class="row">
+      <button class="btn">Get started</button>
+      <button class="btn2">Browse work</button>
+    </div>
+  </section>
+  <input class="input" placeholder="Search projects" aria-label="Search projects">
+  <div class="cards">
+    <div class="card">
+      <span class="aa">Aa</span>
+      <span class="muted small">Rajdhani + Share Tech Mono</span>
+    </div>
+    <div class="card">
+      <span class="swatches"><i style="background:var(--text)"></i><i style="background:var(--accent)"></i><i style="background:var(--accent-2)"></i><i style="background:var(--bg)"></i></span>
+      <span class="muted small">Palette</span>
+    </div>
   </div>
 </div><figcaption>Cyberpunk</figcaption></figure>
 <figure><div class="ui s-wabi-sabi">
-  <span class="tag">Wabi-Sabi</span>
-  <h1>Get paid on time</h1>
-  <p class="muted">A short line of body text to show the reading size and colour.</p>
-  <div class="card">
-    <strong>Invoice #1042</strong>
-    <p class="muted">Due in 3 days. 2 reminders sent.</p>
-    <input class="input" placeholder="Add a note" aria-label="Add a note">
-  </div>
-  <div class="row">
-    <button class="btn">Send reminder</button>
-    <button class="btn2">Preview</button>
+  <nav class="nav">
+    <span class="brand"><span class="mark"></span>studio</span>
+    <span class="links"><a>Work</a><a>About</a></span>
+    <button class="btn2 small">Sign in</button>
+  </nav>
+  <section class="hero">
+    <span class="tag">22 / 22</span>
+    <h1>Wabi-Sabi</h1>
+    <p class="muted">Beauty in imperfection: muted natural colours, rough textures, asymmetry and calm empty space.</p>
+    <div class="row">
+      <button class="btn">Get started</button>
+      <button class="btn2">Browse work</button>
+    </div>
+  </section>
+  <input class="input" placeholder="Search projects" aria-label="Search projects">
+  <div class="cards">
+    <div class="card">
+      <span class="aa">Aa</span>
+      <span class="muted small">Shippori Mincho + Zen Kaku Gothic New</span>
+    </div>
+    <div class="card">
+      <span class="swatches"><i style="background:var(--text)"></i><i style="background:var(--accent)"></i><i style="background:var(--accent-2)"></i><i style="background:var(--bg)"></i></span>
+      <span class="muted small">Palette</span>
+    </div>
   </div>
 </div><figcaption>Wabi-Sabi</figcaption></figure>
 </main>
